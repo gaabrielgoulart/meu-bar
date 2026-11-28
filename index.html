@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121614">
+<title>Meu Bar · drinks de casa</title>
+<style>
+:root{
+  --bg:#121614; --bg2:#181e1b; --card:#1d2420; --line:#2b3530; --txt:#eef1e6; 
+  --mut:#a3ada4; --acc:#cbe23a; --acc2:#e8f59a; --accbg:rgba(203,226,58,.12);
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:16px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 var(--sans);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.detalhe{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:.01em}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+
+/* topo */
+.top{padding:22px 0 8px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{font-size:30px}
+.brand h1 i{font-style:normal;color:var(--acc)}
+.brand p{margin:0;color:var(--mut);font-size:14px}
+.search{position:relative;margin:14px 0 6px}
+.search input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;color:var(--txt);font:inherit;padding:13px 14px 13px 42px}
+.search input::placeholder{color:#7d877f}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2}
+
+/* chips */
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin:16px 0 8px}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
+.chiprow::-webkit-scrollbar{display:none}
+@media(min-width:640px){.chiprow{flex-wrap:wrap;margin:0;padding:0 0 6px}}
+.chipwrap{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;white-space:nowrap;transition:background .15s,border-color .15s}
+.chip span{font-size:12px;color:var(--mut);background:rgba(255,255,255,.06);border-radius:999px;padding:1px 7px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#151a0a;font-weight:600}
+.chip.on span{background:rgba(0,0,0,.15);color:#151a0a}
+.chip.tec{background:var(--accbg);border-color:rgba(203,226,58,.35);color:var(--acc2)}
+.mais{margin-top:6px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.mais summary{padding:12px 14px;cursor:pointer;color:var(--acc2);font-size:15px;list-style:none;display:flex;justify-content:space-between}
+.mais summary::after{content:"+";font-size:20px;line-height:1;color:var(--mut)}
+.mais[open] summary::after{content:"−"}
+.mais summary::-webkit-details-marker{display:none}
+.grupo{padding:0 14px 14px}
+.glabel{font-size:12px;color:var(--mut);margin-bottom:6px}
+
+/* lista */
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px;scroll-margin-top:10px}
+.rhead h2{font-size:22px}
+.rhead span{color:var(--mut);font-size:14px;white-space:nowrap}
+.segs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:0 16px 4px}
+.segs::-webkit-scrollbar{display:none}
+.seg{flex:none;padding:7px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.seg.on{color:var(--txt);border-color:var(--acc);background:var(--accbg)}
+h3.sec{font-size:19px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+h3.sec span{font:13px var(--sans);color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:920px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;transition:border-color .15s,transform .1s}
+.card:active{transform:scale(.99)}
+@media(hover:hover){.card:hover{border-color:#47554c}}
+.cinfo{min-width:0;flex:1}
+.cnome{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.25}
+.favdot{color:#ff7a8a;font-size:14px}
+.cing{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin-top:4px}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--txt)}
+.t-batido{background:rgba(110,180,255,.16);color:#a9d1ff}
+.t-mexido{background:rgba(203,226,58,.15);color:var(--acc2)}
+.t-montado{background:rgba(255,170,90,.15);color:#ffc994}
+.t-liquidificado{background:rgba(255,120,170,.15);color:#ffb3cf}
+.t-camadas,.t-throwing{background:rgba(180,140,255,.16);color:#d4c2ff}
+.glass{flex:none}
+.glass .ln{fill:none;stroke:#d9e0d5;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.glass .lq{fill:var(--lq);opacity:.9}
+.vazio{color:var(--mut);padding:30px 0;text-align:center}
+
+/* detalhe */
+#drink{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+#drink > *{max-width:720px;margin-left:auto;margin-right:auto}
+.dtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:12px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.voltar,.fav{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:22px}
+.voltar svg{width:22px;height:22px;stroke:var(--txt);fill:none;stroke-width:2.2}
+.fav.on{color:#ff7a8a;border-color:#7a3c45}
+.dhead{display:flex;gap:14px;align-items:center;margin:4px 0 18px}
+.kicker{margin:0 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.dhead h1{font-size:32px;line-height:1.1}
+.dmeta{margin:8px 0 0;color:var(--mut);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin-bottom:14px}
+.box h2{font-size:21px;margin:14px 0 10px}
+.box > h2:first-child,.h2row h2{margin-top:0}
+.h2row{display:flex;justify-content:space-between;align-items:baseline}
+.link{color:var(--acc);font-size:14px}
+.vol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vol .seg{padding:10px;text-align:left;font-size:13px;display:flex;flex-direction:column;border-radius:14px}
+.vol .seg b{font-size:20px;font-family:var(--serif);color:var(--txt)}
+.vol .seg.on b{color:var(--acc)}
+.nota{font-size:13px;color:var(--mut);margin:10px 0 0}
+.ings{list-style:none;margin:0;padding:0}
+.ings li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.ings li:first-child{border-top:0}
+.ings b{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+.ings b.sm{font-size:14px}
+.ings small{display:block;color:var(--mut);font-size:13px}
+.opt{font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:8px;vertical-align:2px}
+.sub{font-size:14px;background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.passos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.passo{display:flex;gap:12px;text-align:left;width:100%;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:opacity .15s}
+.passo .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font-weight:700;font-size:14px}
+.passo.feito{opacity:.5}
+.passo.feito .txt{text-decoration:line-through}
+.passo.feito .num{background:var(--acc);color:#151a0a}
+.passo.feito .num{font-size:0}
+.passo.feito .num::after{content:"✓";font-size:15px}
+.dica{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--acc);background:var(--accbg);border-radius:0 12px 12px 0;font-size:15px}
+.dica b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc)}
+.troca{border-top:1px solid var(--line)}
+.troca:first-of-type{margin-top:12px}
+.troca summary{padding:12px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.troca summary::-webkit-details-marker{display:none}
+.troca summary::after{content:"+";color:var(--mut);font-size:20px;line-height:1}
+.troca[open] summary::after{content:"−"}
+.troca ul{margin:0 0 12px;padding-left:20px;color:#d6ddd2;font-size:15px}
+.troca li{margin:4px 0}
+
+/* guia */
+.ghead{padding:22px 0 10px}
+.ghead h1{font-size:30px}
+.ghead p{color:var(--mut);margin:6px 0 0}
+.gsec{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;scroll-margin-top:12px}
+.gsec > summary{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer;list-style:none;font-family:var(--serif);font-size:19px;font-weight:600}
+.gsec > summary::-webkit-details-marker{display:none}
+.gsec > summary small{margin-left:auto;font:13px var(--sans);color:var(--mut)}
+.ic{width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gitens{padding:0 16px 10px}
+.gitem{border-top:1px solid var(--line)}
+.gitem summary{padding:12px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.gitem summary::-webkit-details-marker{display:none}
+.gitem summary::after{content:"+";color:var(--mut);font-weight:400;font-size:20px;line-height:1}
+.gitem[open] summary::after{content:"−"}
+.gitem p{margin:0 0 14px;color:#d6ddd2}
+
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(18,22,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.tab{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:12px;color:var(--mut);font-size:12px}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--acc);background:var(--accbg)}
+
+/* folha */
+#sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0);display:flex;align-items:flex-end;justify-content:center;transition:background .2s}
+#sheet.open{background:rgba(0,0,0,.55)}
+#sheet .panel{width:100%;max-width:560px;background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .2s}
+#sheet.open .panel{transform:none}
+.stitle{font-size:22px;margin:0 0 8px}
+.stext{margin:0 0 16px;color:#d6ddd2}
+.ok{width:100%;padding:13px;border-radius:14px;background:var(--acc);color:#151a0a;font-weight:700}
+.rodape{color:#6f7a72;font-size:12px;text-align:center;padding:30px 0 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="v-drinks" class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Meu <i>Bar</i></h1><p>108 clássicos para fazer em casa</p></div>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar drink ou ingrediente" autocomplete="off" aria-label="Buscar drink ou ingrediente"></label>
+  </header>
+  <div class="label">Qual bebida você tem?</div>
+  <div id="chips"></div>
+  <div class="rhead" id="rhead"></div>
+  <div class="segs" id="metodos"></div>
+  <div id="lista"></div>
+  <p class="rodape">Receitas do livro Cocktails em Casa, organizadas para consulta pessoal.</p>
+</main>
+
+<main id="v-guia" class="wrap" hidden><div id="guia"></div></main>
+<main id="v-favs" class="wrap" hidden><div id="favs"></div></main>
+
+<article id="drink" hidden aria-live="polite"></article>
+
+<div id="sheet" hidden role="dialog" aria-modal="true">
+  <div class="panel"><h2 class="stitle"></h2><p class="stext"></p><button class="ok" data-act="fechar">Entendi</button></div>
+</div>
+
+<nav class="tabs" aria-label="Seções">
+  <a class="tab on" data-tab="drinks" href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9zM12 13v7M8 20h8"/></svg>Drinks</a>
+  <a class="tab" data-tab="guia" href="#guia"><svg viewBox="0 0 24 24"><path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M5 16a4 4 0 014-4h10"/></svg>Guia</a>
+  <a class="tab" data-tab="favs" href="#favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Favoritos</a>
+</nav>
+
+<script>
+// ===== Ajudantes para montar os ingredientes =====
+// M: medida em ml | D: dashes | B: colher de bar (5 ml) | Q: unidades
+// F: fruta/ingrediente sólido com estimativa de suco | T: completar | X: a gosto
+const M = (ml, n, b, o = {}) => ({ t: 'ml', ml, n, b, ...o });
+const D = (c, n, b, o = {}) => ({ t: 'dash', c, n, b, ...o });
+const B = (c, n, b, o = {}) => ({ t: 'bar', c, n, b, ...o });
+const Q = (c, u, up, n, o = {}) => ({ t: 'un', c, u, up, n, ...o });
+const F = (c, u, up, n, est, o = {}) => ({ t: 'un', c, u, up, n, est, ...o });
+const T = (est, n, b, o = {}) => ({ t: 'top', est, n, b, ...o });
+const X = (n, q, o = {}) => ({ t: 'txt', n, q, ...o });
+
+const CLARA = (o = {}) => F(1, 'clara de ovo', 'claras de ovo', '', 30, { s: 'clara', egg: 1, ...o });
+
+// ===== Bebidas para o filtro =====
+const BEBIDAS = [
+  { k: 'gin', n: 'Gin', g: 'Destilados' },
+  { k: 'rum', n: 'Rum', g: 'Destilados' },
+  { k: 'whisky', n: 'Whisky', g: 'Destilados' },
+  { k: 'vodka', n: 'Vodka', g: 'Destilados' },
+  { k: 'tequila', n: 'Tequila', g: 'Destilados' },
+  { k: 'cachaca', n: 'Cachaça', g: 'Destilados' },
+  { k: 'brandy', n: 'Brandy / Cognac', g: 'Destilados' },
+  { k: 'pisco', n: 'Pisco', g: 'Destilados' },
+  { k: 'vermouth-doce', n: 'Vermouth doce', g: 'Vermouths e aperitivos' },
+  { k: 'vermouth-dry', n: 'Vermouth dry', g: 'Vermouths e aperitivos' },
+  { k: 'campari', n: 'Campari', g: 'Vermouths e aperitivos' },
+  { k: 'aperol', n: 'Aperol', g: 'Vermouths e aperitivos' },
+  { k: 'lillet', n: 'Lillet', g: 'Vermouths e aperitivos' },
+  { k: 'cynar', n: 'Cynar', g: 'Vermouths e aperitivos' },
+  { k: 'fernet', n: 'Fernet', g: 'Vermouths e aperitivos' },
+  { k: 'amaro', n: 'Amaro (Averna, Montenegro, Rosatto)', g: 'Vermouths e aperitivos' },
+  { k: 'jager', n: 'Jägermeister', g: 'Vermouths e aperitivos' },
+  { k: 'absinto', n: 'Absinto', g: 'Vermouths e aperitivos' },
+  { k: 'licor-laranja', n: 'Licor de laranja', g: 'Licores' },
+  { k: 'curacao', n: 'Blue Curaçao', g: 'Licores' },
+  { k: 'licor-cafe', n: 'Licor de café', g: 'Licores' },
+  { k: 'amaretto', n: 'Amaretto', g: 'Licores' },
+  { k: 'maraschino', n: 'Maraschino', g: 'Licores' },
+  { k: 'cherry', n: 'Cherry Heering', g: 'Licores' },
+  { k: 'pessego', n: 'Licor de pêssego', g: 'Licores' },
+  { k: 'banana', n: 'Licor de banana', g: 'Licores' },
+  { k: 'amora', n: 'Licor de amora', g: 'Licores' },
+  { k: 'sabugueiro', n: 'Licor de flor de sabugueiro', g: 'Licores' },
+  { k: 'drambuie', n: 'Drambuie', g: 'Licores' },
+  { k: 'baileys', n: 'Baileys', g: 'Licores' },
+  { k: 'falernum', n: 'Falernum', g: 'Licores' },
+  { k: 'prosecco', n: 'Prosecco / espumante', g: 'Vinhos' },
+  { k: 'vinho', n: 'Vinho tinto', g: 'Vinhos' },
+];
+
+// ===== Substituições =====
+const SUBS = {
+  gin: ['Qualquer gin London Dry serve. Gins nacionais costumam funcionar muito bem.'],
+  'gin-oldtom': ['Gin London Dry + 5 ml de xarope de açúcar (o Old Tom é um pouco mais adocicado).'],
+  rum: ['Rum prata e rum branco são a mesma categoria e podem ser trocados entre si.'],
+  'rum-env': ['Rum ouro (fica mais leve).', 'Rum escuro ou black.'],
+  'rum-jam': ['Rum envelhecido ou rum escuro.'],
+  'rum-esp': ['Rum envelhecido + 1 pitada de canela em pó.'],
+  bourbon: ['Rye whiskey (fica mais seco e apimentado).', 'Whisky americano tipo Tennessee (Jack Daniel\'s).'],
+  rye: ['Bourbon (fica mais doce).'],
+  escoces: ['Whisky escocês blended comum serve bem.', 'Bourbon (muda o perfil, fica mais adocicado).'],
+  irlandes: ['Whisky escocês ou bourbon.'],
+  vodka: ['Qualquer vodka neutra. Vodkas saborizadas mudam o resultado.'],
+  tequila: ['Tequila prata e blanco são a mesma coisa.', 'Mezcal, para uma versão defumada.'],
+  cachaca: ['Cachaça prata e envelhecida podem ser trocadas. A envelhecida deixa o drink mais amadeirado.'],
+  brandy: ['Conhaque nacional.', 'Rum envelhecido (muda o perfil).'],
+  pisco: ['Cachaça prata (vira um "cachaça sour").'],
+  'vermouth-doce': ['Qualquer vermouth tinto/rosso (Martini Rosso, Cinzano Rosso).'],
+  'vermouth-dry': ['Qualquer vermouth seco (Martini Extra Dry, Noilly Prat).'],
+  campari: ['Aperol (fica mais doce e menos amargo).', 'Outro bitter vermelho italiano.'],
+  aperol: ['Campari em menor quantidade + um pouco de xarope (fica mais amargo).'],
+  lillet: ['Vermouth bianco.', 'Vermouth dry + 5 ml de licor de laranja.'],
+  cynar: ['Outro amaro (Averna, Montenegro).'],
+  fernet: ['Outro amaro bem amargo.'],
+  averna: ['Amaro Montenegro ou Cynar.'],
+  montenegro: ['Averna ou outro amaro italiano.'],
+  rosatto: ['Vermouth rosé.', 'Aperol, em menor quantidade.'],
+  jager: ['Outro licor de ervas amargo.'],
+  absinto: ['Pastis ou licor de anis (Pernod, Ricard).'],
+  'licor-laranja': ['Cointreau, Triple Sec, Grand Marnier ou Curaçao laranja. Todos funcionam.'],
+  curacao: ['Licor de laranja comum (o sabor fica igual, mas perde a cor azul).'],
+  'licor-cafe': ['Kahlúa, Tia Maria ou qualquer licor de café.'],
+  amaretto: ['Qualquer licor de amêndoas (Disaronno é o mais conhecido).'],
+  maraschino: ['Outro licor de cereja de cor transparente, para não mudar a cor do drink.'],
+  cherry: ['Licor de cereja escuro (cherry brandy).'],
+  pessego: ['Schnapps de pêssego.', 'Xarope de pêssego (reduza o açúcar do drink).'],
+  banana: ['Meia banana a mais + 10 ml de xarope de açúcar.'],
+  amora: ['Crème de cassis.', 'Licor de jabuticaba.'],
+  sabugueiro: ['Xarope de flor de sabugueiro (use metade e tire o xarope de açúcar).'],
+  drambuie: ['Xarope de mel (1:1), na mesma medida. Fica menos complexo, mas funciona.'],
+  baileys: ['Qualquer creme irlandês (licor cremoso de whisky).'],
+  falernum: ['Xarope de açúcar demerara + raspas de limão + 1 dash de bitter aromático.'],
+  prosecco: ['Espumante brut nacional.', 'Cava.'],
+  vinho: ['Qualquer tinto seco e encorpado (Malbec, Cabernet).'],
+  // não alcoólicos
+  xarope: ['Xarope feito em casa: partes iguais de açúcar e água (ver Guia > Xaropes).', 'Xarope de agave ou xarope de mel, na mesma medida.', 'Sem xarope pronto: 2 colheres de chá de açúcar refinado dissolvidas no limão antes de bater.'],
+  demerara: ['Xarope simples comum.', 'Faça em casa: 1 parte de açúcar demerara ou mascavo para 1 de água.'],
+  mel: ['Xarope de mel (1 parte de mel + 1 de água) dissolve mais fácil.', 'Xarope de agave.'],
+  'xarope-fruta': ['A fruta fresca amassada (3 ou 4 unidades) + o mesmo volume de xarope simples.', 'Granadine.'],
+  'xarope-limao': ['Xarope simples + raspas de casca de limão.'],
+  'xarope-maca': ['Licor de maçã verde (reduza o xarope).', 'Suco de maçã verde + 10 ml de xarope simples.'],
+  'xarope-pimenta': ['Pimenta dedo-de-moça picada (sem sementes) + 15 ml de xarope simples.'],
+  granadine: ['Xarope de romã.', 'Groselha (fica mais doce, use um pouco menos).'],
+  orgeat: ['Xarope de amêndoas.', 'Amaretto, na mesma medida, e corte 10 ml de outro adoçante.'],
+  'limao-tahiti': ['Limão siciliano (mais suave, pode usar um pouco a mais).'],
+  'limao-siciliano': ['Limão tahiti (mais ácido, use um pouco menos).'],
+  'limao-inteiro': ['Limão cravo ou galego, para uma versão mais aromática.'],
+  laranja: ['Laranja pera ou bahia. Prefira suco espremido na hora.'],
+  grapefruit: ['Suco de laranja + algumas gotas de limão siciliano.'],
+  cranberry: ['Suco de uva integral tinto.', 'Suco de romã.'],
+  abacaxi: ['Suco de abacaxi de caixinha (integral).'],
+  tangerina: ['Mexerica, ponkan ou laranja.'],
+  clara: ['25 ml de clara pasteurizada.', '1 e 1/2 colher de bar de albumina.', '30 ml de aquafaba (o líquido do grão-de-bico em conserva), para uma versão sem ovo.'],
+  ovo: ['Só a gema + 15 ml de creme de leite.'],
+  creme: ['Creme de leite fresco deixa mais leve que o de caixinha.', 'Leite integral (fica bem mais leve).'],
+  'leite-coco': ['Creme de coco diluído em um pouco de água.'],
+  'creme-coco': ['Leite de coco + 10 ml de xarope de açúcar.'],
+  'agua-gas': ['Club soda.', 'Água tônica (deixa um toque amargo).'],
+  'ginger-beer': ['Ginger ale + 2 fatias de gengibre amassadas.', 'Água com gás + 15 ml de xarope de gengibre.'],
+  coca: ['Coca-Cola Zero ou outro refrigerante de cola.'],
+  guarana: ['Guaraná zero ou outro guaraná.'],
+  espresso: ['Café coado bem forte, já frio.', 'Café de cápsula curto.'],
+  cafe: ['Café coado forte.'],
+  angostura: ['Bitter de laranja.', 'Pode tirar, o drink fica menos aromático.'],
+  'bitter-laranja': ['Bitter aromático (Angostura).', 'Torcer uma casca de laranja sobre o drink.'],
+  peychaud: ['Angostura (muda a cor e fica mais especiado).'],
+  'bitter-cacau': ['Angostura.'],
+  'bitter-cereja': ['Angostura.'],
+  hortela: ['Hortelã comum ou hortelã-pimenta. Use folhas frescas.'],
+  pepino: ['Pepino comum, sem as sementes.'],
+  morango: ['Morango congelado (descongele antes de macerar).'],
+  framboesa: ['Amora ou morango.'],
+  manga: ['Polpa de manga congelada (cerca de 80 g).'],
+  melancia: ['Suco de melancia coado (cerca de 70 ml).'],
+  uva: ['Qualquer uva escura sem semente.'],
+  banana_f: ['Banana prata bem madura.'],
+  maracuja: ['Suco natural de maracujá bem concentrado.'],
+  'leite-cond': ['Leite condensado de caixinha ou de lata, tanto faz.'],
+  'agua-coco': ['Água de coco de caixinha.'],
+  tomate: ['Suco de tomate pronto, de caixinha.'],
+  tabasco: ['Qualquer molho de pimenta vermelha.'],
+  'flor-laranjeira': ['Pode tirar. Fica menos floral, mas funciona.'],
+  acucar: ['1 colher de bar de xarope de açúcar (aí dispensa a água com gás).'],
+  azeitona: ['Casca de limão siciliano para perfumar.'],
+  'limonada-sic': ['Limonada de limão tahiti.'],
+};
+
+// ===== Receitas =====
+// sec: seção do livro | p: página | m: método | copo | ing | passos | deco | dica | tec: técnicas do guia
+const DRINKS = [
+// ---------- GIN ----------
+{ id: 'dry-martini', nome: 'Dry Martini', sec: 'Gin', p: 21, m: 'Mexido', copo: 'Taça martini',
+  ing: [M(60, 'Gin', 'gin', { s: 'gin' }), M(20, 'Vermouth dry', 'vermouth-dry', { s: 'vermouth-dry' }), Q(2, 'azeitona verde', 'azeitonas verdes', '', { deco: 1, s: 'azeitona' })],
+  passos: ['Gele o mixing glass (deixe no freezer ou mexa gelo dentro dele e descarte).', 'Coloque o gin e o vermouth dry.', 'Encha de gelo e mexa com a bailarina por 12 a 15 segundos.', 'Coe para a taça martini.', 'Espete as 2 azeitonas num palito e coloque na taça.'],
+  tec: ['gelar', 'mexido'] },
+
+{ id: 'bramble', nome: 'Bramble', sec: 'Gin', p: 22, m: 'Batido', copo: 'Copo baixo (rocks) com gelo',
+  ing: [M(50, 'Gin', 'gin', { s: 'gin' }), M(30, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(15, 'Xarope de açúcar', null, { s: 'xarope' }), M(20, 'Licor de amora', 'amora', { s: 'amora', note: 'vai por cima, no final' })],
+  passos: ['Na coqueteleira, coloque o gin, o suco de limão e o xarope.', 'Encha de gelo e bata bem.', 'Coe para o copo baixo cheio de gelo.', 'Despeje o licor de amora devagar por cima, para ele escorrer pelo drink.', 'Decore com amoras num palito.'],
+  tec: ['batido'] },
+
+{ id: 'fitzgerald', nome: 'Fitzgerald', sec: 'Gin', p: 23, m: 'Batido', copo: 'Copo baixo (rocks) gelado',
+  ing: [M(60, 'Gin', 'gin', { s: 'gin' }), M(30, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(22.5, 'Xarope de açúcar', null, { s: 'xarope' }), D(2, 'Bitter aromático (Angostura)', null, { s: 'angostura' })],
+  passos: ['Gele o copo baixo.', 'Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até ficar bem misturado.', 'Coe para o copo gelado.', 'Decore com uma rodela de limão siciliano.'],
+  tec: ['gelar', 'batido'] },
+
+{ id: 'negroni', nome: 'Negroni', sec: 'Gin', p: 24, m: 'Mexido', copo: 'Copo baixo (rocks) com gelo',
+  ing: [M(30, 'Gin', 'gin', { s: 'gin' }), M(30, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' }), M(30, 'Campari', 'campari', { s: 'campari' })],
+  passos: ['Gele o mixing glass.', 'Coloque o gin, o vermouth e o Campari.', 'Encha de gelo e mexa com a bailarina por 12 a 15 segundos.', 'Coe para o copo baixo com gelo.', 'Torça uma casca de laranja sobre o drink para perfumar e deixe dentro do copo.'],
+  tec: ['mexido', 'perfumar'] },
+
+{ id: 'tom-collins', nome: 'Tom Collins', sec: 'Gin', p: 25, m: 'Batido', copo: 'Copo longo com gelo',
+  ing: [M(50, 'Gin', 'gin', { s: 'gin' }), M(20, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(20, 'Xarope simples', null, { s: 'xarope' }), T(60, 'Água com gás', null, { s: 'agua-gas' }), Q(1, 'cereja marrasquino', 'cerejas marrasquino', '', { deco: 1 })],
+  passos: ['Na coqueteleira, coloque o gin, o suco de limão e o xarope.', 'Encha de gelo e bata por 15 segundos.', 'Coe para o copo longo gelado e cheio de gelo.', 'Complete com água com gás.', 'Decore com uma rodela de limão e a cereja.'],
+  tec: ['batido'] },
+
+{ id: 'clover-club', nome: 'Clover Club', sec: 'Gin', p: 26, m: 'Batido', copo: 'Taça coupê ou martini',
+  ing: [M(50, 'Gin', 'gin', { s: 'gin' }), M(20, 'Xarope de framboesa', null, { s: 'xarope-fruta' }), M(25, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), CLARA()],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Feche bem e bata sem gelo até formar espuma (dry shake).', 'Abra, coloque gelo e bata de novo.', 'Coe para a taça.', 'Decore com uma framboesa num palito.'],
+  tec: ['dryshake', 'batido'] },
+
+{ id: 'martinez', nome: 'Martinez', sec: 'Gin', p: 27, m: 'Mexido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(45, 'Gin Old Tom', 'gin', { s: 'gin-oldtom' }), M(45, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' }), M(7.5, 'Licor de cereja Maraschino (Luxardo)', 'maraschino', { s: 'maraschino' }), D(2, 'Bitter aromático (Angostura)', null, { s: 'angostura' })],
+  passos: ['Gele o mixing glass e a taça.', 'Coloque todos os ingredientes no mixing glass.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça.', 'Torça uma casca de laranja bahia sobre o drink e use como decoração.'],
+  dica: 'Se não achar Luxardo, procure um licor de cereja transparente para não mudar a cor do drink.',
+  tec: ['gelar', 'mexido', 'perfumar'] },
+
+{ id: 'hanky-panky', nome: 'Hanky Panky', sec: 'Gin', p: 28, m: 'Mexido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(45, 'Gin London Dry', 'gin', { s: 'gin' }), M(45, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' }), B(1, 'Fernet', 'fernet', { s: 'fernet' })],
+  passos: ['Gele o mixing glass e a taça.', 'Coloque todos os ingredientes no mixing glass.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça gelada.'],
+  dica: 'Criação de Ada Coleman, a primeira bartender do American Bar do hotel Savoy, em Londres.',
+  tec: ['gelar', 'mexido'] },
+
+{ id: 'bloom-orange', nome: 'Bloom Orange', sec: 'Gin', p: 29, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(50, 'Gin', 'gin', { s: 'gin' }), M(25, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(25, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' }), Q(1, 'cereja marrasquino', 'cerejas marrasquino', '', { deco: 1 })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até ficar homogêneo.', 'Coe para a taça gelada.', 'Decore com a cereja.'],
+  tec: ['batido'] },
+
+{ id: 'martini-5050', nome: 'Martini 50/50', sec: 'Gin', p: 30, m: 'Mexido', copo: 'Copo baixo (rocks)',
+  ing: [M(45, 'Gin', 'gin', { s: 'gin' }), M(45, 'Vermouth dry', 'vermouth-dry', { s: 'vermouth-dry' }), X('Azeitonas verdes', 'para decorar', { deco: 1 })],
+  passos: ['Gele o mixing glass.', 'Coloque o gin e o vermouth.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para o copo baixo.', 'Decore com um espeto de azeitonas e perfume com uma casca de limão siciliano.'],
+  dica: 'Versão mais suave do Dry Martini, com partes iguais. A casca de limão siciliano faz bastante diferença no aroma.',
+  tec: ['mexido', 'perfumar'] },
+
+{ id: 'gibson', nome: 'Gibson Martini', sec: 'Gin', p: 31, m: 'Mexido', copo: 'Taça martini gelada',
+  ing: [M(60, 'Gin', 'gin', { s: 'gin' }), M(30, 'Vermouth dry', 'vermouth-dry', { s: 'vermouth-dry' }), X('Cebolinhas em conserva', 'para decorar', { deco: 1 })],
+  passos: ['Gele o mixing glass e a taça.', 'Coloque o gin e o vermouth.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça.', 'Decore com um espeto de cebolinhas em conserva.'],
+  tec: ['gelar', 'mexido'] },
+
+{ id: 'perfect-martini', nome: 'Perfect Martini', sec: 'Gin', p: 32, m: 'Mexido', copo: 'Taça martini gelada',
+  ing: [M(30, 'Gin', 'gin', { s: 'gin' }), M(30, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' }), M(30, 'Vermouth dry', 'vermouth-dry', { s: 'vermouth-dry' })],
+  passos: ['Gele o mixing glass e a taça.', 'Coloque os três ingredientes.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça.', 'Torça uma casca de laranja bahia sobre o drink e use como decoração.'],
+  tec: ['gelar', 'mexido', 'perfumar'] },
+
+{ id: 'south-side', nome: 'South Side', sec: 'Gin', p: 33, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(60, 'Gin', 'gin', { s: 'gin' }), M(30, 'Xarope de açúcar', null, { s: 'xarope' }), M(30, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), Q([4, 6], 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata bem.', 'Faça coagem dupla (strainer + peneira fina) para a taça gelada. Assim nenhum pedacinho de hortelã passa.', 'Decore com uma folha de hortelã bonita.'],
+  tec: ['batido', 'coagem'] },
+
+{ id: 'east-side', nome: 'East Side', sec: 'Gin', p: 34, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [F([3, 4], 'pedaço de pepino japonês', 'pedaços de pepino japonês', '', 12, { s: 'pepino' }), M(60, 'Gin', 'gin', { s: 'gin' }), M(25, 'Xarope de açúcar', null, { s: 'xarope' }), M(30, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), Q([4, 6], 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' })],
+  passos: ['Coloque o pepino na coqueteleira e amasse bem com o macerador até soltar o suco.', 'Junte os outros ingredientes.', 'Encha de gelo e bata bem.', 'Coe para a taça gelada (a coagem dupla ajuda a segurar os pedacinhos).', 'Decore com uma fatia de pepino.'],
+  tec: ['macerar', 'batido', 'coagem'] },
+
+{ id: 'ramos-gin-fizz', nome: 'Ramos Gin Fizz', sec: 'Gin', p: 35, m: 'Batido', copo: 'Copo longo',
+  ing: [M(45, 'Gin', 'gin', { s: 'gin' }), M(15, 'Creme de leite', null, { s: 'creme' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(15, 'Xarope de açúcar', null, { s: 'xarope' }), CLARA(), Q(4, 'gota de água de flor de laranjeira', 'gotas de água de flor de laranjeira', '', { s: 'flor-laranjeira' }), M(40, 'Água com gás', null, { s: 'agua-gas', note: 'no final' })],
+  passos: ['Coloque todos os ingredientes, menos a água com gás, na coqueteleira.', 'Faça um dry shake longo (sem gelo). Esse drink precisa de bastante espuma, então bata mais do que o normal.', 'Coloque gelo e bata de novo.', 'Faça coagem dupla direto no copo longo, sem gelo.', 'Espere a espuma assentar e despeje a água com gás com cuidado.', 'Se quiser uma espuma mais firme, deixe o copo 1 minuto no freezer.'],
+  tec: ['dryshake', 'batido', 'coagem'] },
+
+{ id: 'vesper', nome: 'Vesper Martini', sec: 'Gin', p: 36, m: 'Batido', copo: 'Taça martini gelada',
+  ing: [M(60, 'Gin', 'gin', { s: 'gin' }), M(20, 'Vodka', 'vodka', { s: 'vodka' }), M(10, 'Lillet', 'lillet', { s: 'lillet' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata bem.', 'Coe para a taça gelada.', 'Torça uma casca de limão siciliano sobre o drink e use como decoração.'],
+  dica: 'Teste a versão invertida: 60 ml de Lillet, 20 ml de vodka e 10 ml de gin.',
+  tec: ['batido', 'perfumar'] },
+
+{ id: 'gin-fresh', nome: 'Gin Fresh', sec: 'Gin', p: 37, m: 'Batido', copo: 'Copo longo com gelo',
+  ing: [F(3, 'fatia de pepino japonês', 'fatias de pepino japonês', '', 10, { s: 'pepino' }), M(50, 'Gin', 'gin', { s: 'gin' }), M(25, 'Lillet Blanc', 'lillet', { s: 'lillet' }), M(20, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(15, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(10, 'Xarope de açúcar', null, { s: 'xarope' }), M(50, 'Ginger beer', null, { s: 'ginger-beer', note: 'no final' })],
+  passos: ['Amasse o pepino na coqueteleira com o macerador.', 'Junte todos os outros ingredientes, menos a ginger beer.', 'Encha de gelo e bata.', 'Faça coagem dupla para o copo longo com gelo.', 'Complete com a ginger beer.', 'Decore com uma fatia de pepino e meia lua de grapefruit.'],
+  tec: ['macerar', 'batido', 'coagem'] },
+
+{ id: 'in-the-sky', nome: 'In The Sky', sec: 'Gin', p: 38, m: 'Batido', copo: 'Taça coupê ou martini gelada',
+  ing: [F(2, 'morango grande', 'morangos grandes', '', 15, { s: 'morango' }), M(60, 'Gin', 'gin', { s: 'gin' }), M(40, 'Aperol', 'aperol', { s: 'aperol' }), M(15, 'Xarope de açúcar', null, { s: 'xarope' }), M(40, 'Suco de laranja', null, { s: 'laranja' })],
+  passos: ['Amasse bem os morangos na coqueteleira.', 'Junte os outros ingredientes e coloque gelo.', 'Bata com vontade.', 'Faça coagem dupla para a taça gelada.', 'Decore com casca de laranja e uma amora.'],
+  tec: ['macerar', 'batido', 'coagem'] },
+
+{ id: 'pink-lady', nome: 'Pink Lady', sec: 'Gin', p: 39, m: 'Batido', copo: 'Taça coupê ou martini',
+  ing: [M(45, 'Gin', 'gin', { s: 'gin' }), M(15, 'Brandy', 'brandy', { s: 'brandy' }), M(20, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(15, 'Granadine (xarope de romã)', null, { s: 'granadine' }), CLARA()],
+  passos: ['Coloque todos os ingredientes na coqueteleira e faça um dry shake (sem gelo).', 'Coloque gelo e bata mais 15 segundos.', 'Faça coagem dupla para a taça.', 'Perfume com casca de limão siciliano e use como decoração.'],
+  tec: ['dryshake', 'batido', 'coagem', 'perfumar'] },
+
+{ id: 'enzoni', nome: 'Enzoni', sec: 'Gin', p: 40, m: 'Batido', copo: 'Copo baixo com gelo',
+  ing: [F([7, 8], 'uva escura (rubi)', 'uvas escuras (rubi)', '', 25, { s: 'uva' }), M(30, 'Campari', 'campari', { s: 'campari' }), M(30, 'Gin', 'gin', { s: 'gin' }), M(15, 'Xarope de açúcar', null, { s: 'xarope' }), M(22.5, 'Suco de limão', null, { s: 'limao-tahiti' })],
+  passos: ['Amasse bem as uvas na coqueteleira para tirar todo o suco.', 'Junte os outros ingredientes e coloque gelo.', 'Bata com vontade.', 'Faça coagem dupla para o copo baixo com gelo.', 'Decore com um espeto de uvas.'],
+  tec: ['macerar', 'batido', 'coagem'] },
+
+{ id: 'sabia', nome: 'Sabiá Cocktail', sec: 'Gin', p: 41, m: 'Batido', copo: 'Copo baixo (rocks)',
+  ing: [M(40, 'Gin', 'gin', { s: 'gin' }), M(25, 'Aperol', 'aperol', { s: 'aperol' }), M(15, 'Suco de laranja', null, { s: 'laranja' }), M(15, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(10, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata por 15 segundos.', 'Faça coagem dupla para o copo baixo.', 'Decore com meia lua de laranja (ou limão siciliano) e um ramo de hortelã.'],
+  tec: ['batido', 'coagem'] },
+
+// ---------- RUM ----------
+{ id: 'daiquiri', nome: 'Daiquiri', sec: 'Rum', p: 43, m: 'Batido', copo: 'Taça martini gelada',
+  ing: [M(60, 'Rum prata', 'rum', { s: 'rum' }), M(20, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(20, 'Xarope simples', null, { s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até ficar homogêneo.', 'Faça coagem dupla para a taça gelada.', 'Não leva decoração.'],
+  tec: ['batido', 'coagem'] },
+
+{ id: 'mojito', nome: 'Mojito Cubano', sec: 'Rum', p: 44, m: 'Montado', copo: 'Copo longo',
+  ing: [Q([8, 10], 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' }), M(20, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(60, 'Rum prata', 'rum', { s: 'rum' }), T(60, 'Água com gás', null, { s: 'agua-gas' })],
+  passos: ['Dê um tapa nas folhas de hortelã (para soltar o aroma) e coloque no copo longo.', 'Junte o suco de limão e o xarope. Se precisar, macere bem de leve.', 'Coloque o rum e misture devagar com a bailarina.', 'Encha com gelo picado e misture de novo.', 'Complete com água com gás.', 'Decore com um pedaço de limão e folhas de hortelã.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'pina-colada', nome: 'Piña Colada', sec: 'Rum', p: 45, m: 'Liquidificado', copo: 'Copo longo',
+  ing: [M(60, 'Rum prata', 'rum', { s: 'rum' }), M(40, 'Leite de coco', null, { s: 'leite-coco' }), M(20, 'Xarope simples', null, { s: 'xarope' }), F(5, 'pedaço de abacaxi bem maduro', 'pedaços de abacaxi bem maduro', '', 60, { s: 'abacaxi' })],
+  passos: ['Coloque todos os ingredientes no liquidificador e bata.', 'Junte o gelo e bata de novo.', 'Desligue quando parar de ouvir o gelo quebrando.', 'Sirva no copo longo.', 'Decore com um pedaço de abacaxi. Dá para usar as folhas da fruta, cortando as bordas com a faca para tirar os espinhos.'],
+  tec: ['liquidificado'] },
+
+{ id: 'mai-tai', nome: 'Mai Tai', sec: 'Rum', p: 46, m: 'Batido', copo: 'Copo baixo (rocks) com gelo',
+  ing: [M(60, 'Rum jamaicano', 'rum', { s: 'rum-jam' }), M(20, 'Suco de limão', null, { s: 'limao-tahiti' }), M(15, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(25, 'Orgeat (xarope ou licor de amêndoas)', null, { s: 'orgeat' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até misturar bem.', 'Coe para o copo baixo com gelo.', 'Decore com folhas de hortelã.'],
+  tec: ['batido'] },
+
+{ id: 'painkiller', nome: 'Painkiller', sec: 'Rum', p: 47, m: 'Batido', copo: 'Copo baixo (rocks) com gelo',
+  ing: [M(60, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(40, 'Suco de abacaxi natural', null, { s: 'abacaxi' }), M(15, 'Suco de laranja natural', null, { s: 'laranja' }), M(25, 'Creme de coco', null, { s: 'creme-coco' }), X('Noz-moscada', 'ralada por cima')],
+  passos: ['Coloque todos os ingredientes na coqueteleira, menos a noz-moscada.', 'Encha de gelo e bata até ficar homogêneo.', 'Coe para o copo baixo com gelo.', 'Decore com um pedaço de abacaxi e rale noz-moscada por cima.'],
+  tec: ['batido'] },
+
+{ id: 'queens-park-swizzle', nome: 'Queens Park Swizzle', sec: 'Rum', p: 48, m: 'Montado', copo: 'Copo longo',
+  ing: [Q(10, 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' }), M(60, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(30, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(30, 'Xarope de açúcar demerara', null, { s: 'demerara' }), D(8, 'Angostura', null, { s: 'angostura' })],
+  passos: ['Coloque as folhas de hortelã no copo longo.', 'Junte o rum, o limão e o xarope demerara e misture bem com a bailarina.', 'Encha 3/4 do copo com gelo picado e misture de novo.', 'Pingue a Angostura por cima e complete com gelo.', 'Finalize com folhas de hortelã.'],
+  tec: ['montado'] },
+
+{ id: 'kingston-negroni', nome: 'Kingston Negroni', sec: 'Rum', p: 49, m: 'Mexido', copo: 'Copo baixo (rocks) gelado',
+  ing: [M(30, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(30, 'Campari', 'campari', { s: 'campari' }), M(30, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' })],
+  passos: ['Gele o mixing glass e o copo.', 'Coloque os três ingredientes.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para o copo.', 'Decore com uma fatia ou casca de laranja.'],
+  dica: 'Com um rum envelhecido de mais idade (tipo 7 ou 8 anos) ele fica bem melhor. Nesse caso, capriche também no vermouth.',
+  tec: ['gelar', 'mexido'] },
+
+{ id: 'cuba-libre', nome: 'Cuba Libre', sec: 'Rum', p: 50, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(60, 'Rum prata', 'rum', { s: 'rum' }), T(120, 'Coca-Cola bem gelada', null, { s: 'coca' }), Q(1, 'gomo de limão tahiti', 'gomos de limão tahiti', '', {})],
+  passos: ['Encha o copo longo gelado com gelo.', 'Coloque o rum.', 'Despeje a Coca-Cola com cuidado para não perder o gás.', 'Esprema o gomo de limão e jogue dentro do copo.', 'Misture de leve com a bailarina.'],
+  dica: 'Tem bartender que jura que umas gotas de bitter aromático deixam o Cuba Libre melhor. Vale testar.',
+  tec: ['montado'] },
+
+{ id: 'royal-bermuda', nome: 'Royal Bermuda Yacht Club', sec: 'Rum', p: 51, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(60, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(20, 'Falernum', 'falernum', { s: 'falernum' }), M(15, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(20, 'Suco de limão tahiti', null, { s: 'limao-tahiti' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até ficar homogêneo.', 'Coe para a taça gelada.', 'Decore com uma fatia de limão tahiti.'],
+  dica: 'É o drink favorito do autor do livro. Fica ótimo com rum envelhecido de qualidade.',
+  tec: ['batido'] },
+
+{ id: 'long-island', nome: 'Long Island Iced Tea', sec: 'Rum', p: 52, m: 'Batido', copo: 'Copo longo com gelo',
+  ing: [M(10, 'Gin', 'gin', { s: 'gin' }), M(10, 'Rum prata', 'rum', { s: 'rum' }), M(10, 'Vodka', 'vodka', { s: 'vodka' }), M(10, 'Tequila', 'tequila', { s: 'tequila' }), M(15, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(20, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(15, 'Xarope de açúcar', null, { s: 'xarope' }), M(40, 'Coca-Cola', null, { s: 'coca', note: 'no final' })],
+  passos: ['Coloque tudo na coqueteleira, menos a Coca-Cola.', 'Encha de gelo e bata bem até gelar.', 'Abra a coqueteleira, coloque a Coca-Cola e mexa só 2 vezes.', 'Faça coagem dupla para o copo longo com gelo.', 'Decore com uma fatia de limão.'],
+  tec: ['batido', 'coagem'] },
+
+{ id: 'rum-fashioned', nome: 'Rum Fashioned', sec: 'Rum', p: 53, m: 'Montado', copo: 'Copo baixo (rocks)',
+  ing: [Q(1, 'cubo de açúcar', 'cubos de açúcar', '', { s: 'acucar' }), D(2, 'Bitter de cacau', null, { s: 'bitter-cacau' }), D(1, 'Bitter de laranja', null, { s: 'bitter-laranja' }), M(20, 'Água com gás', null, { s: 'agua-gas' }), M(60, 'Rum envelhecido', 'rum', { s: 'rum-env' })],
+  passos: ['Coloque o cubo de açúcar no copo e pingue os bitters em cima dele.', 'Amasse com o macerador até o açúcar misturar com o bitter.', 'Coloque a água com gás para ajudar a dissolver.', 'Junte o rum e misture bem.', 'Coloque gelo e misture de leve.', 'Decore com casca de laranja e uma cereja amarena.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'dark-stormy', nome: 'Dark & Stormy', sec: 'Rum', p: 54, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(60, 'Rum envelhecido (o tradicional é o Goslings)', 'rum', { s: 'rum-env' }), D(2, 'Angostura', null, { s: 'angostura' }), M(150, 'Ginger beer bem gelada', null, { s: 'ginger-beer' }), Q(1, 'gomo de limão tahiti', 'gomos de limão tahiti', '', {})],
+  passos: ['No copo longo gelado, coloque o rum, o suco do gomo de limão e a Angostura.', 'Misture com a bailarina e encha de gelo.', 'Complete com a ginger beer, despejando perto do gelo para manter o gás.', 'Misture de leve.', 'Finalize com um gomo de limão por cima.'],
+  tec: ['montado'] },
+
+{ id: 'bacardi-cocktail', nome: 'Bacardi Cocktail', sec: 'Rum', p: 55, m: 'Batido', copo: 'Taça coupê ou martini gelada',
+  ing: [M(60, 'Rum prata (Bacardi)', 'rum', { s: 'rum' }), M(15, 'Granadine', null, { s: 'granadine' }), M(30, 'Suco de limão tahiti', null, { s: 'limao-tahiti' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata com vontade.', 'Coe para a taça gelada.'],
+  tec: ['batido'] },
+
+{ id: 'banana-daiquiri', nome: 'Banana Daiquiri', sec: 'Rum', p: 56, m: 'Liquidificado', copo: 'Taça martini',
+  ing: [F(1, 'banana nanica média', 'bananas nanicas médias', '', 80, { s: 'banana_f' }), M(30, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(30, 'Rum especiado', 'rum', { s: 'rum-esp' }), M(20, 'Xarope de açúcar demerara', null, { s: 'demerara' }), M(20, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(25, 'Licor de banana', 'banana', { s: 'banana' })],
+  passos: ['Coloque todos os ingredientes no liquidificador e bata.', 'Junte o gelo e bata de novo.', 'Desligue quando parar de ouvir o gelo quebrando.', 'Sirva na taça martini.', 'Decore com uma fatia de banana caramelizada.'],
+  tec: ['liquidificado'] },
+
+{ id: 'daiquiri-manga', nome: 'Daiquiri de Manga', sec: 'Rum', p: 57, m: 'Liquidificado', copo: 'Taça hurricane',
+  ing: [M(60, 'Rum', 'rum', { s: 'rum' }), F(5, 'pedaço de manga madura', 'pedaços de manga madura', '', 60, { s: 'manga' }), M(20, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes no liquidificador e bata.', 'Junte o gelo e bata de novo.', 'Desligue quando parar de ouvir o gelo quebrando.', 'Sirva na taça hurricane.', 'Decore com uma fatia de manga.'],
+  tec: ['liquidificado'] },
+
+{ id: 'rum-flip', nome: 'Rum Flip', sec: 'Rum', p: 58, m: 'Batido', copo: 'Taça coupê ou martini gelada',
+  ing: [M(50, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(25, 'Creme de leite', null, { s: 'creme' }), F(1, 'ovo inteiro', 'ovos inteiros', '', 50, { s: 'ovo', egg: 1 }), X('Noz-moscada e canela', 'raladas por cima')],
+  passos: ['Coloque todos os ingredientes na coqueteleira e bata primeiro sem gelo. Se tiver um mixer em casa, use para ficar bem homogêneo.', 'Coloque gelo e bata com vontade.', 'Coe para a taça gelada.', 'Rale canela e noz-moscada por cima.', 'Perfume com casca de laranja.'],
+  tec: ['dryshake', 'batido', 'perfumar'] },
+
+{ id: 'hemingway', nome: 'Hemingway Daiquiri', sec: 'Rum', p: 59, m: 'Batido', copo: 'Taça martini gelada',
+  ing: [M(60, 'Rum branco', 'rum', { s: 'rum' }), M(30, 'Suco de grapefruit (toranja)', null, { s: 'grapefruit' }), M(20, 'Licor Maraschino (Luxardo)', 'maraschino', { s: 'maraschino' }), M(10, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(10, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até ficar homogêneo.', 'Faça coagem dupla para a taça gelada.', 'Decore com casca de grapefruit.'],
+  tec: ['batido', 'coagem'] },
+
+{ id: 'mojito-tangerina', nome: 'Mojito Cubano de Tangerina', sec: 'Rum', p: 60, m: 'Montado', copo: 'Copo longo',
+  ing: [Q(8, 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' }), M(60, 'Rum cubano', 'rum', { s: 'rum' }), M(20, 'Suco de tangerina', null, { s: 'tangerina' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(40, 'Água com gás', null, { s: 'agua-gas' })],
+  passos: ['Dê um tapa nas folhas de hortelã e coloque no copo longo.', 'Junte o suco de tangerina e o xarope. Se precisar, macere bem de leve.', 'Coloque o rum e misture devagar com a bailarina.', 'Encha com gelo picado e misture.', 'Complete com a água com gás.', 'Decore com um pedaço de tangerina e folhas de hortelã.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'mojito-morango', nome: 'Mojito Cubano de Morango', sec: 'Rum', p: 61, m: 'Montado', copo: 'Copo longo',
+  ing: [Q(10, 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' }), M(60, 'Rum prata', 'rum', { s: 'rum' }), M(20, 'Xarope de morango', null, { s: 'xarope-fruta' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(45, 'Água com gás', null, { s: 'agua-gas' })],
+  passos: ['Dê um tapa nas folhas de hortelã e coloque no copo longo.', 'Junte o xarope de morango e o suco de limão. Se precisar, macere bem de leve.', 'Coloque o rum e misture devagar com a bailarina.', 'Encha com gelo picado e misture.', 'Complete com a água com gás.', 'Decore com fatias de morango e folhas de hortelã.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'black-mojito', nome: 'Black Mojito', sec: 'Rum', p: 62, m: 'Montado', copo: 'Copo longo',
+  ing: [M(60, 'Rum black ou envelhecido', 'rum', { s: 'rum-env' }), Q(10, 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(10, 'Xarope de açúcar demerara', null, { s: 'demerara' }), D(4, 'Angostura', null, { s: 'angostura' }), M(45, 'Água com gás', null, { s: 'agua-gas' })],
+  passos: ['Dê um tapa nas folhas de hortelã e coloque no copo longo.', 'Junte o xarope demerara e o suco de limão. Se precisar, macere bem de leve.', 'Coloque o rum e misture devagar.', 'Encha com gelo picado.', 'Pingue a Angostura. Para um drink mais encorpado, vá até 6 dashes.', 'Misture e complete com a água com gás.', 'Decore com folhas de hortelã.'],
+  tec: ['montado', 'macerar'] },
+
+// ---------- WHISKY ----------
+{ id: 'old-fashioned', nome: 'Old Fashioned', sec: 'Whisky', p: 64, m: 'Montado', copo: 'Copo baixo (rocks)',
+  ing: [Q(1, 'cubo de açúcar', 'cubos de açúcar', '', { s: 'acucar' }), D(3, 'Angostura', null, { s: 'angostura' }), M(20, 'Água com gás', null, { s: 'agua-gas' }), M(60, 'Bourbon', 'whisky', { s: 'bourbon' })],
+  passos: ['Coloque o cubo de açúcar no copo e pingue os 3 dashes de Angostura em cima.', 'Amasse com o macerador até o açúcar misturar com o bitter.', 'Coloque a água com gás para ajudar a dissolver.', 'Junte o bourbon e misture bem.', 'Coloque gelo e misture de leve para gelar e diluir um pouco.', 'Decore com meia lua de laranja e uma cereja.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'manhattan', nome: 'Manhattan', sec: 'Whisky', p: 65, m: 'Mexido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(60, 'Bourbon', 'whisky', { s: 'bourbon' }), M(20, 'Vermouth tinto (doce)', 'vermouth-doce', { s: 'vermouth-doce' }), D(2, 'Angostura', null, { s: 'angostura' }), Q(1, 'cereja marrasquino', 'cerejas marrasquino', '', { deco: 1 })],
+  passos: ['Gele o mixing glass: deixe no freezer ou mexa gelo dentro dele e descarte.', 'Coloque o bourbon, o vermouth e a Angostura.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça gelada.', 'Decore com a cereja.'],
+  tec: ['gelar', 'mexido'] },
+
+{ id: 'whisky-sour', nome: 'Whisky Sour', sec: 'Whisky', p: 66, m: 'Batido', copo: 'Copo baixo ou taça martini',
+  ing: [M(50, 'Whisky escocês', 'whisky', { s: 'escoces' }), M(20, 'Suco de limão siciliano ou tahiti', null, { s: 'limao-siciliano' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), CLARA(), D(3, 'Angostura (gotas, para decorar)', null, { opt: 1, s: 'angostura' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira, menos o bitter.', 'Feche bem e faça um dry shake (sem gelo).', 'Abra, coloque gelo e bata mais 15 segundos.', 'Faça coagem dupla para o copo ou taça.', 'Pingue 3 gotas de Angostura sobre a espuma e perfume com casca de limão.'],
+  tec: ['dryshake', 'batido', 'coagem', 'perfumar'] },
+
+{ id: 'sazerac', nome: 'Sazerac', sec: 'Whisky', p: 67, m: 'Montado', copo: 'Copo baixo (rocks) gelado',
+  ing: [X('Absinto', '3 borrifadas para perfumar o copo', { b: 'absinto', s: 'absinto' }), M(60, 'Rye whiskey ou cognac', ['whisky', 'brandy'], { s: 'rye' }), D(5, "Peychaud's bitter", null, { s: 'peychaud' }), B(1, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Borrife 3 vezes o absinto no copo gelado. Sem borrifador, coloque uns 5 ml, gire o copo para cobrir todo o interior e descarte o excesso.', 'Coloque o whisky, o xarope e o bitter.', 'Misture bem com a bailarina.', 'Perfume com casca de laranja, de limão siciliano ou das duas.'],
+  tec: ['gelar', 'montado', 'perfumar'] },
+
+{ id: 'boulevardier', nome: 'Boulevardier', sec: 'Whisky', p: 68, m: 'Mexido', copo: 'Copo baixo com gelo',
+  ing: [M(45, 'Bourbon', 'whisky', { s: 'bourbon' }), M(30, 'Campari', 'campari', { s: 'campari' }), M(30, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' })],
+  passos: ['Gele o mixing glass.', 'Coloque os três ingredientes.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para o copo baixo com gelo (ou com uma pedra grande).', 'Perfume com casca de laranja. Se quiser, junte meia lua de laranja.'],
+  tec: ['mexido', 'perfumar'] },
+
+{ id: 'whisky-fix', nome: 'Whisky Fix', sec: 'Whisky', p: 69, m: 'Batido', copo: 'Copo baixo com gelo',
+  ing: [M(60, 'Bourbon', 'whisky', { s: 'bourbon' }), M(15, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(15, 'Xarope simples', null, { s: 'xarope' }), Q(1, 'cereja marrasquino', 'cerejas marrasquino', '', { deco: 1 })],
+  passos: ['Coloque o whisky, o xarope e o limão na coqueteleira.', 'Encha de gelo e bata bem.', 'Faça coagem dupla para o copo baixo com gelo.', 'Decore com meia lua de limão e a cereja.'],
+  tec: ['batido', 'coagem'] },
+
+{ id: 'godfather', nome: 'Godfather', sec: 'Whisky', p: 70, m: 'Montado', copo: 'Copo baixo (rocks)',
+  ing: [M(50, 'Whisky escocês', 'whisky', { s: 'escoces' }), M(20, 'Amaretto', 'amaretto', { s: 'amaretto' })],
+  passos: ['Coloque gelo no copo (gelado antes ou não, como preferir).', 'Junte o whisky e o amaretto.', 'Misture de leve. Aqui não tem tempo certo, mexa até ficar do seu gosto.'],
+  tec: ['montado'] },
+
+{ id: 'rusty-nail', nome: 'Rusty Nail', sec: 'Whisky', p: 71, m: 'Montado', copo: 'Copo baixo (rocks)',
+  ing: [M(60, 'Whisky escocês', 'whisky', { s: 'escoces' }), M(30, 'Drambuie', 'drambuie', { s: 'drambuie' })],
+  passos: ['Coloque gelo no copo.', 'Junte o whisky e o Drambuie.', 'Misture de leve por 12 a 15 segundos.'],
+  dica: 'Para quem gosta mais doce: 40 ml de whisky e 40 ml de Drambuie.',
+  tec: ['montado'] },
+
+{ id: 'irish-coffee', nome: 'Irish Coffee', sec: 'Whisky', p: 72, m: 'Montado', copo: 'Xícara ou taça de vidro aquecida',
+  ing: [M(30, 'Whisky irlandês', 'whisky', { s: 'irlandes' }), M(60, 'Café quente', null, { s: 'cafe' }), M(15, 'Xarope de açúcar (ajuste ao gosto)', null, { s: 'xarope' }), M(40, 'Creme de leite', null, { s: 'creme', note: 'batido, por cima' }), X('Noz-moscada', 'ralada por cima')],
+  passos: ['Encha a xícara com água quente para aquecer.', 'Bata o creme de leite na coqueteleira, sem gelo, até ficar aerado. Isso faz ele flutuar.', 'Descarte a água da xícara.', 'Coloque o xarope, o whisky e o café e misture.', 'Despeje o creme com cuidado sobre as costas da colher de bar, para ele ficar por cima.', 'Rale noz-moscada por cima.'],
+  dica: 'Chantilly pronto funciona, mas o creme batido na hora fica bem melhor.',
+  tec: ['montado', 'camadas'] },
+
+{ id: 'sweet-martini', nome: 'Sweet Martini', sec: 'Whisky', p: 73, m: 'Mexido', copo: 'Taça martini gelada',
+  ing: [M(60, 'Gin', 'gin', { s: 'gin' }), M(30, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' }), D(2, 'Bitter de laranja', null, { s: 'bitter-laranja' })],
+  passos: ['Gele o mixing glass e a taça.', 'Coloque todos os ingredientes.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça.', 'Perfume com casca de laranja bahia e use como decoração.'],
+  dica: 'Está na seção de whisky do livro, mas a base é gin.',
+  tec: ['gelar', 'mexido', 'perfumar'] },
+
+{ id: 'ny-sour-1', nome: 'New York Sour I', sec: 'Whisky', p: 74, m: 'Batido', copo: 'Copo baixo com gelo',
+  ing: [M(60, 'Bourbon', 'whisky', { s: 'bourbon' }), M(30, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), CLARA(), M(25, 'Vinho tinto', 'vinho', { s: 'vinho', note: 'por cima, no final' })],
+  passos: ['Coloque tudo na coqueteleira, menos o vinho, e faça um dry shake.', 'Coloque gelo e bata de novo por uns 15 segundos.', 'Faça coagem dupla para o copo baixo com gelo.', 'Despeje o vinho bem devagar sobre as costas da colher de bar, para ele boiar por cima.', 'Se quiser, perfume com casca de limão siciliano.'],
+  tec: ['dryshake', 'batido', 'coagem', 'camadas'] },
+
+{ id: 'ny-sour-2', nome: 'New York Sour II', sec: 'Whisky', p: 75, m: 'Batido', copo: 'Copo baixo com gelo',
+  ing: [M(60, 'Bourbon', 'whisky', { s: 'bourbon' }), M(30, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(25, 'Vinho tinto', 'vinho', { s: 'vinho', note: 'por cima, no final' })],
+  passos: ['Coloque tudo na coqueteleira, menos o vinho.', 'Encha de gelo e bata por uns 15 segundos.', 'Faça coagem dupla para o copo baixo com gelo.', 'Despeje o vinho bem devagar sobre as costas da colher de bar, para ele boiar por cima.', 'Se quiser, perfume com casca de limão siciliano.'],
+  dica: 'É a versão sem clara de ovo: fica mais leve e sem espuma.',
+  tec: ['batido', 'coagem', 'camadas'] },
+
+{ id: 'black-manhattan', nome: 'Black Manhattan', sec: 'Whisky', p: 76, m: 'Mexido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(60, 'Rye ou bourbon', 'whisky', { s: 'rye' }), M(30, 'Averna (amaro italiano)', 'amaro', { s: 'averna' }), D(1, 'Angostura', null, { s: 'angostura' }), D(1, 'Bitter de laranja', null, { s: 'bitter-laranja' })],
+  passos: ['Gele o mixing glass.', 'Coloque o whisky, o Averna e os dois bitters.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça gelada.', 'Decore com uma cereja e casca de laranja.'],
+  tec: ['gelar', 'mexido'] },
+
+{ id: '12-miles', nome: '12 Miles Limit', sec: 'Whisky', p: 77, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(15, 'Rye whiskey', 'whisky', { s: 'rye' }), M(30, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(15, 'Cognac', 'brandy', { s: 'brandy' }), M(15, 'Granadine', null, { s: 'granadine' }), M(15, 'Suco de limão siciliano', null, { s: 'limao-siciliano' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata por 12 a 15 segundos.', 'Faça coagem dupla para a taça gelada.', 'Perfume com casca de limão siciliano.'],
+  tec: ['batido', 'coagem', 'perfumar'] },
+
+{ id: 'gold-rush', nome: 'Gold Rush', sec: 'Whisky', p: 78, m: 'Batido', copo: 'Copo baixo com gelo',
+  ing: [M(60, 'Bourbon', 'whisky', { s: 'bourbon' }), M(30, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(20, 'Mel', null, { s: 'mel' })],
+  passos: ['Na coqueteleira, misture o limão e o mel com a colher de bar até o mel dissolver.', 'Junte o bourbon.', 'Coloque gelo e bata por 12 a 15 segundos.', 'Faça coagem dupla para o copo baixo gelado com gelo.'],
+  tec: ['batido', 'coagem'] },
+
+{ id: 'blood-sand', nome: 'Blood & Sand', sec: 'Whisky', p: 79, m: 'Batido', copo: 'Taça coupê ou martini gelada',
+  ing: [M(22.5, 'Whisky escocês', 'whisky', { s: 'escoces' }), M(22.5, 'Cherry Heering', 'cherry', { s: 'cherry' }), M(22.5, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' }), M(22.5, 'Suco de laranja', null, { s: 'laranja' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata por 12 a 15 segundos.', 'Faça coagem dupla para a taça gelada.', 'Decore com um espeto de cereja e meia lua de laranja.'],
+  tec: ['batido', 'coagem'] },
+
+{ id: 'mint-julep', nome: 'Mint Julep', sec: 'Whisky', p: 80, m: 'Montado', copo: 'Copo julep ou copo baixo',
+  ing: [Q(8, 'folha de hortelã média', 'folhas de hortelã médias', '', { s: 'hortela' }), M(20, 'Xarope simples', null, { s: 'xarope' }), M(60, 'Bourbon', 'whisky', { s: 'bourbon' }), D(2, 'Angostura', null, { s: 'angostura' })],
+  passos: ['Dê um tapa nas folhas de hortelã e coloque no copo.', 'Junte o xarope. Se precisar, macere bem de leve.', 'Coloque o bourbon e a Angostura e misture devagar.', 'Encha com gelo picado e misture.', 'Complete com mais gelo picado.', 'Decore com folhas de hortelã.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'paper-plane', nome: 'Paper Plane', sec: 'Whisky', p: 81, m: 'Batido', copo: 'Taça coupê ou martini gelada',
+  ing: [M(25, 'Bourbon', 'whisky', { s: 'bourbon' }), M(25, 'Aperol', 'aperol', { s: 'aperol' }), M(25, 'Amaro Montenegro', 'amaro', { s: 'montenegro' }), M(25, 'Suco de limão siciliano', null, { s: 'limao-siciliano' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata com vontade.', 'Coe para a taça gelada.', 'Decore com um aviãozinho de papel ou casca de limão siciliano.'],
+  dica: 'Partes iguais de tudo, fácil de decorar a receita.',
+  tec: ['batido'] },
+
+{ id: 'scofflaw', nome: 'Scofflaw Cocktail', sec: 'Whisky', p: 82, m: 'Batido', copo: 'Taça coupê ou martini gelada',
+  ing: [M(50, 'Bourbon', 'whisky', { s: 'bourbon' }), M(10, 'Granadine', null, { s: 'granadine' }), M(15, 'Vermouth dry', 'vermouth-dry', { s: 'vermouth-dry' }), M(15, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), D(2, 'Bitter de laranja', null, { s: 'bitter-laranja' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata com vontade.', 'Coe para a taça gelada.', 'Decore com casca de limão siciliano.'],
+  tec: ['batido'] },
+
+{ id: 'jack-lemonade', nome: 'Jack Lemonade', sec: 'Whisky', p: 83, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(60, "Jack Daniel's", 'whisky', { s: 'bourbon' }), M(180, 'Limonada de limão siciliano', null, { s: 'limonada-sic', note: 'receita abaixo' })],
+  sub: 'Limonada (rende uns 190 ml): 50 ml de suco de limão siciliano, 100 ml de água filtrada gelada e 40 ml de xarope de açúcar.',
+  passos: ['Prepare a limonada misturando o suco de limão, a água gelada e o xarope.', 'Encha o copo longo gelado com gelo.', 'Coloque o whisky e a limonada.', 'Misture de leve com a bailarina.', 'Decore com uma fatia de limão siciliano.'],
+  tec: ['montado'] },
+
+// ---------- VODKA ----------
+{ id: 'cosmopolitan', nome: 'Cosmopolitan', sec: 'Vodka', p: 85, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(15, 'Cointreau (licor de laranja)', 'licor-laranja', { s: 'licor-laranja' }), M(20, 'Suco de cranberry', null, { s: 'cranberry' }), M(10, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(10, 'Xarope de açúcar', null, { opt: 1, s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata por 12 a 15 segundos.', 'Faça coagem dupla para a taça gelada.', 'Perfume com casca de laranja.'],
+  tec: ['batido', 'coagem', 'perfumar'] },
+
+{ id: 'espresso-martini', nome: 'Espresso Martini', sec: 'Vodka', p: 86, m: 'Batido', copo: 'Taça martini gelada',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(30, 'Café espresso', null, { s: 'espresso' }), M(20, 'Licor de café', 'licor-cafe', { s: 'licor-cafe' }), M(10, 'Xarope de açúcar', null, { opt: 1, s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata bem forte (é isso que forma a espuma).', 'Coe para a taça gelada.', 'Decore com 3 grãos de café.'],
+  tec: ['batido'] },
+
+{ id: 'sex-on-the-beach', nome: 'Sex on the Beach', sec: 'Vodka', p: 87, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(60, 'Vodka', 'vodka', { s: 'vodka' }), M(15, 'Licor de pêssego', 'pessego', { s: 'pessego' }), M(120, 'Suco de laranja', null, { s: 'laranja' }), M(10, 'Granadine', null, { s: 'granadine', note: 'no final' })],
+  passos: ['Encha o copo longo gelado com gelo.', 'Coloque a vodka, o licor de pêssego e o suco de laranja.', 'Misture com a bailarina.', 'Despeje a granadine pela borda do copo, para ela descer e fazer o degradê.', 'Decore com meia lua de laranja e uma cereja.'],
+  tec: ['montado'] },
+
+{ id: 'white-russian', nome: 'White Russian', sec: 'Vodka', p: 88, m: 'Batido', copo: 'Copo baixo (rocks) gelado',
+  ing: [M(30, 'Licor de café', 'licor-cafe', { s: 'licor-cafe' }), M(60, 'Vodka', 'vodka', { s: 'vodka' }), M(20, 'Creme de leite (20 a 25 ml)', null, { s: 'creme' })],
+  passos: ['Coloque o licor de café no copo baixo gelado e encha de gelo.', 'Na coqueteleira, bata a vodka com o creme de leite e gelo.', 'Coe essa mistura devagar, bem perto do gelo, para ficar por cima do licor e formar duas camadas.'],
+  tec: ['batido', 'camadas'] },
+
+{ id: 'lagoa-azul', nome: 'Lagoa Azul', sec: 'Vodka', p: 89, m: 'Batido', copo: 'Copo longo com gelo',
+  ing: [M(40, 'Vodka', 'vodka', { s: 'vodka' }), M(40, 'Blue Curaçao', 'curacao', { s: 'curacao' }), M(120, 'Limonada (siciliano ou tahiti)', null, { s: 'limonada-sic' }), M(5, 'Xarope de açúcar', null, { opt: 1, s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira com gelo.', 'Bata bem.', 'Coe para o copo longo com gelo.', 'Decore com uma rodela de limão tahiti e uma cereja.'],
+  tec: ['batido'] },
+
+{ id: 'moscow-mule', nome: 'Moscow Mule', sec: 'Vodka', p: 90, m: 'Montado', copo: 'Caneca de cobre ou copo baixo',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), T(120, 'Ginger beer', null, { s: 'ginger-beer' })],
+  passos: ['Encha a caneca gelada com gelo.', 'Coloque a vodka e o suco de limão.', 'Complete com a ginger beer.', 'Misture de leve.', 'Decore com uma rodela de limão.'],
+  dica: 'Essa é a receita original. A espuma de gengibre que virou moda já vende pronta e vale testar por cima.',
+  tec: ['montado'] },
+
+{ id: 'black-russian', nome: 'Black Russian', sec: 'Vodka', p: 91, m: 'Montado', copo: 'Copo baixo (rocks)',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(30, 'Licor de café', 'licor-cafe', { s: 'licor-cafe' })],
+  passos: ['Coloque gelo no copo (gelado antes ou não, como preferir).', 'Junte a vodka e o licor de café.', 'Misture de leve por 12 a 15 segundos.', 'Se quiser, decore com uma cereja.'],
+  dica: 'Perfumar com casca de laranja deixa ele bem mais aromático.',
+  tec: ['montado', 'perfumar'] },
+
+{ id: 'vodka-martini', nome: 'Vodka Martini', sec: 'Vodka', p: 92, m: 'Mexido', copo: 'Taça martini gelada',
+  ing: [M(60, 'Vodka', 'vodka', { s: 'vodka' }), M(20, 'Vermouth dry', 'vermouth-dry', { s: 'vermouth-dry' }), X('Azeitonas', 'para decorar', { deco: 1 })],
+  passos: ['Gele o mixing glass e a taça.', 'Coloque a vodka e o vermouth.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça.', 'Decore com um espeto de azeitonas ou casca de limão siciliano.'],
+  dica: 'Boa escolha para quem quer um drink seco e elegante, mas não curte o sabor do gin.',
+  tec: ['gelar', 'mexido'] },
+
+{ id: 'apple-sour', nome: 'Apple Sour Martini', sec: 'Vodka', p: 93, m: 'Batido', copo: 'Taça martini gelada',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(20, 'Xarope de maçã verde', null, { s: 'xarope-maca' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(10, 'Licor de laranja', 'licor-laranja', { opt: 1, s: 'licor-laranja' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até ficar homogêneo.', 'Coe para a taça gelada.', 'Decore com um leque de fatias de maçã verde.'],
+  dica: 'Pingue umas gotas de limão nas fatias de maçã para elas não escurecerem.',
+  tec: ['batido'] },
+
+{ id: 'bloody-mary', nome: 'Bloody Mary', sec: 'Vodka', p: 94, m: 'Throwing', copo: 'Copo longo com gelo',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(150, 'Suco de tomate', null, { s: 'tomate' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), D(2, 'Molho inglês', null, {}), Q([3, 4], 'gota de Tabasco', 'gotas de Tabasco', '', { s: 'tabasco' }), X('Sal', '1 pitada'), X('Pimenta-do-reino', 'a gosto')],
+  passos: ['Coloque todos os ingredientes em uma das partes da coqueteleira e junte gelo.', 'Deixe a outra parte vazia.', 'Segurando o gelo com o strainer, passe a bebida de uma parte para a outra, de cima para baixo, 4 ou 5 vezes (throwing).', 'Sirva no copo longo com gelo.', 'Decore com um talo de salsão e tomates-cereja.'],
+  dica: 'Troque a vodka por gin e você tem um Red Snapper.',
+  tec: ['throwing'] },
+
+{ id: 'sea-breeze', nome: 'Sea Breeze Cocktail', sec: 'Vodka', p: 95, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(30, 'Suco de grapefruit', null, { s: 'grapefruit' }), M(150, 'Suco de cranberry', null, { s: 'cranberry' })],
+  passos: ['Encha o copo longo gelado com gelo.', 'Coloque a vodka, o cranberry e o grapefruit.', 'Misture de leve com a bailarina.', 'Decore com uma fatia de grapefruit ou de laranja.'],
+  tec: ['montado'] },
+
+{ id: 'cape-codder', nome: 'Cape Codder', sec: 'Vodka', p: 96, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(150, 'Suco de cranberry', null, { s: 'cranberry' }), X('Suco de limão tahiti', 'algumas gotas')],
+  passos: ['Encha o copo longo gelado com gelo.', 'Coloque a vodka e o cranberry.', 'Misture de leve e esprema umas gotas de limão por cima.', 'Decore com uma fatia de limão tahiti.'],
+  tec: ['montado'] },
+
+{ id: 'caipiroska-limao', nome: 'Caipiroska de Limão', sec: 'Vodka', p: 97, m: 'Montado', copo: 'Copo Ilha Bela ou copo baixo',
+  ing: [F(1, 'limão tahiti', 'limões tahiti', '', 30, { s: 'limao-inteiro' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(60, 'Vodka', 'vodka', { s: 'vodka' })],
+  passos: ['Corte o limão e coloque os pedaços no copo com a casca virada para baixo.', 'Amasse com o macerador sem bater na casca, que é ela que amarga.', 'Junte o xarope e a vodka.', 'Encha de gelo e misture com a colher de bar.', 'Decore com uma rodela de limão.'],
+  tec: ['macerar', 'montado'] },
+
+{ id: 'screwdriver', nome: 'Screwdriver (Vodka Laranja)', sec: 'Vodka', p: 98, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(60, 'Vodka', 'vodka', { s: 'vodka' }), M(150, 'Suco de laranja', null, { s: 'laranja' })],
+  passos: ['Encha o copo longo gelado com gelo.', 'Coloque a vodka e o suco de laranja.', 'Misture de leve com a bailarina.', 'Decore com uma fatia de laranja.'],
+  tec: ['montado'] },
+
+{ id: 'pineapple-martini', nome: 'Pineapple Martini', sec: 'Vodka', p: 99, m: 'Batido', copo: 'Taça coupê ou martini gelada',
+  ing: [F(5, 'pedaço de abacaxi', 'pedaços de abacaxi', '', 50, { s: 'abacaxi' }), M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(20, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Amasse bem o abacaxi na coqueteleira.', 'Junte os outros ingredientes e coloque gelo.', 'Bata com vontade.', 'Coe para a taça gelada (a coagem dupla segura as fibras).', 'Decore com uma fatia de abacaxi e uma cereja.'],
+  tec: ['macerar', 'batido', 'coagem'] },
+
+{ id: 'caipiroska-morango', nome: 'Caipiroska de Morango', sec: 'Vodka', p: 100, m: 'Batido', copo: 'Copo baixo (rocks)',
+  ing: [F(6, 'morango maduro', 'morangos maduros', '', 50, { s: 'morango' }), M(60, 'Vodka', 'vodka', { s: 'vodka' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Amasse bem os morangos na coqueteleira.', 'Junte o limão, o xarope e a vodka.', 'Coloque gelo e bata por 10 segundos.', 'Sirva no copo baixo.', 'Decore com fatias de morango.'],
+  tec: ['macerar', 'batido'] },
+
+{ id: 'madras', nome: 'Madras', sec: 'Vodka', p: 101, m: 'Batido', copo: 'Copo longo com gelo',
+  ing: [M(60, 'Vodka', 'vodka', { s: 'vodka' }), M(60, 'Suco de laranja fresco', null, { s: 'laranja' }), M(90, 'Suco de cranberry', null, { s: 'cranberry' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata com vontade.', 'Coe para o copo longo com gelo.', 'Decore com uma fatia de laranja.'],
+  tec: ['batido'] },
+
+{ id: 'kamikaze', nome: 'Kamikaze Cocktail', sec: 'Vodka', p: 102, m: 'Batido', copo: 'Copo baixo com gelo',
+  ing: [M(40, 'Vodka', 'vodka', { s: 'vodka' }), M(40, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(40, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(10, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata com vontade.', 'Coe para o copo baixo com gelo.', 'Decore com uma fatia de limão siciliano.'],
+  tec: ['batido'] },
+
+{ id: 'watermelon-martini', nome: 'Watermelon Martini', sec: 'Vodka', p: 103, m: 'Batido', copo: 'Taça martini gelada',
+  ing: [F(6, 'pedaço de melancia', 'pedaços de melancia', '', 70, { s: 'melancia' }), M(50, 'Vodka', 'vodka', { s: 'vodka' }), M(15, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(10, 'Suco de limão', null, { s: 'limao-tahiti' }), M(15, 'Xarope de açúcar', null, { s: 'xarope' })],
+  passos: ['Amasse bem a melancia na coqueteleira.', 'Junte os outros ingredientes e coloque gelo.', 'Bata com vontade.', 'Faça coagem dupla para a taça gelada.', 'Decore com uma fatia de melancia.'],
+  tec: ['macerar', 'batido', 'coagem'] },
+
+{ id: 'caipiroska-tangerina', nome: 'Caipiroska de Tangerina', sec: 'Vodka', p: 104, m: 'Montado', copo: 'Copo Ilha Bela ou copo baixo',
+  ing: [F(0.5, 'tangerina', 'tangerinas', '', 30, { s: 'tangerina' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(60, 'Vodka', 'vodka', { s: 'vodka' })],
+  passos: ['Corte a tangerina e coloque os pedaços no copo com a casca virada para baixo.', 'Amasse com o macerador sem bater na casca, para não amargar.', 'Junte o xarope e a vodka.', 'Encha de gelo e misture com a colher de bar.'],
+  tec: ['macerar', 'montado'] },
+
+// ---------- TEQUILA ----------
+{ id: 'margarita', nome: 'Tequila Margarita', sec: 'Tequila', p: 106, m: 'Batido', copo: 'Taça margarita com borda de sal',
+  ing: [M(60, 'Tequila', 'tequila', { s: 'tequila' }), M(20, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(20, 'Suco de limão', null, { s: 'limao-tahiti' }), M(10, 'Xarope de açúcar', null, { opt: 1, s: 'xarope' }), X('Sal', 'para a borda')],
+  passos: ['Passe meio limão na borda da taça e encoste a borda num pires com sal.', 'Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e agite bem.', 'Faça coagem dupla para a taça.', 'Decore com uma rodela de limão.'],
+  tec: ['borda', 'batido', 'coagem'] },
+
+{ id: 'tequila-sunrise', nome: 'Tequila Sunrise', sec: 'Tequila', p: 107, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [M(60, 'Tequila prata', 'tequila', { s: 'tequila' }), M(160, 'Suco de laranja', null, { s: 'laranja' }), M(15, 'Granadine (xarope de romã)', null, { s: 'granadine', note: 'no final' })],
+  passos: ['Encha o copo longo gelado com gelo.', 'Coloque o suco de laranja e a tequila.', 'Despeje a granadine devagar para ela descer e formar o degradê.', 'Decore com meia lua de laranja.'],
+  tec: ['montado'] },
+
+{ id: 'tequila-manga-pimenta', nome: 'Tequila de Manga com Pimenta', sec: 'Tequila', p: 108, m: 'Liquidificado', copo: 'Taça margarita ou martini',
+  ing: [M(60, 'Tequila', 'tequila', { s: 'tequila' }), M(20, 'Licor de laranja', 'licor-laranja', { s: 'licor-laranja' }), M(10, 'Suco de limão', null, { s: 'limao-tahiti' }), M(15, 'Xarope de pimenta (ou dedo-de-moça a gosto)', null, { s: 'xarope-pimenta' }), F(5, 'pedaço de manga', 'pedaços de manga', '', 60, { s: 'manga' })],
+  passos: ['Coloque todos os ingredientes no liquidificador e bata primeiro sem gelo, até ficar bem liso.', 'Junte o gelo e bata de novo.', 'Desligue quando parar de ouvir o gelo quebrando.', 'Sirva na taça.', 'Decore com um pedaço de manga e uma pimenta dedo-de-moça.'],
+  tec: ['liquidificado'] },
+
+{ id: 'blue-margarita', nome: 'Tequila Blue Margarita', sec: 'Tequila', p: 109, m: 'Batido', copo: 'Taça margarita com borda de sal',
+  ing: [M(60, 'Tequila', 'tequila', { s: 'tequila' }), M(20, 'Blue Curaçao', 'curacao', { s: 'curacao' }), M(15, 'Suco de limão', null, { s: 'limao-tahiti' }), M(10, 'Xarope de açúcar', null, { opt: 1, s: 'xarope' }), X('Sal', 'para a borda')],
+  passos: ['Passe meio limão na borda da taça e encoste a borda num pires com sal.', 'Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata bem.', 'Faça coagem dupla para a taça.', 'Decore com uma rodela de limão.'],
+  tec: ['borda', 'batido', 'coagem'] },
+
+{ id: 'paloma', nome: 'Paloma Cocktail', sec: 'Tequila', p: 110, m: 'Montado', copo: 'Copo com borda de sal',
+  ing: [M(60, 'Tequila prata', 'tequila', { s: 'tequila' }), M(70, 'Suco de grapefruit (toranja)', null, { s: 'grapefruit' }), M(15, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(10, 'Xarope de açúcar', null, { opt: 1, s: 'xarope' }), X('Sal', 'para a borda')],
+  passos: ['Faça a borda de sal no copo gelado e encha de gelo.', 'Coloque o grapefruit, o limão, o xarope (se usar) e a tequila.', 'Misture com a colher de bar.', 'Decore com meia lua de grapefruit.'],
+  dica: 'O livro cita copo longo e copo baixo. Os dois funcionam.',
+  tec: ['borda', 'montado'] },
+
+{ id: 'cucaracha', nome: 'Cucaracha', sec: 'Tequila', p: 111, m: 'Camadas', copo: 'Copo de shot',
+  ing: [M(15, 'Licor de café', 'licor-cafe', { s: 'licor-cafe' }), M(45, 'Tequila', 'tequila', { s: 'tequila' })],
+  passos: ['Coloque o licor de café no copo de shot.', 'Despeje a tequila bem devagar sobre as costas da colher de bar, para as duas não se misturarem.'],
+  tec: ['camadas'], shot: 1 },
+
+// ---------- VARIADOS ----------
+{ id: 'aperol-spritz', nome: 'Aperol Spritz', sec: 'Variados', p: 113, m: 'Montado', copo: 'Taça de vinho gelada',
+  ing: [M(60, 'Aperol', 'aperol', { s: 'aperol' }), M(30, 'Água com gás', null, { s: 'agua-gas' }), M(90, 'Prosecco', 'prosecco', { s: 'prosecco' })],
+  passos: ['Coloque pedras de gelo grandes na taça gelada.', 'Junte o Aperol, a água com gás e o prosecco.', 'Misture de leve com a colher de bar.', 'Decore com meia lua de laranja (de preferência bahia).'],
+  dica: 'Dá para inverter a ordem: prosecco, água com gás e Aperol por último. A mesma proporção funciona com vermouths, amaros e licores.',
+  tec: ['montado'] },
+
+{ id: 'brandy-flip', nome: 'Brandy Flip', sec: 'Variados', p: 114, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(60, 'Brandy', 'brandy', { s: 'brandy' }), M(30, 'Xarope de açúcar', null, { s: 'xarope' }), F(1, 'ovo inteiro', 'ovos inteiros', '', 50, { s: 'ovo', egg: 1 }), X('Noz-moscada', 'ralada por cima')],
+  passos: ['Coloque todos os ingredientes na coqueteleira e faça um dry shake para formar espuma.', 'Coloque gelo e bata até ficar homogêneo.', 'Coe para a taça gelada.', 'Rale noz-moscada por cima. Se quiser, perfume com casca de laranja.'],
+  tec: ['dryshake', 'batido', 'perfumar'] },
+
+{ id: 'cynar-julep', nome: 'Cynar Julep', sec: 'Variados', p: 115, m: 'Montado', copo: 'Copo baixo ou alto',
+  ing: [Q(10, 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' }), M(60, 'Cynar', 'cynar', { s: 'cynar' }), M(10, 'Suco de limão tahiti', null, { s: 'limao-tahiti' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(60, 'Suco de laranja', null, { s: 'laranja' })],
+  passos: ['Dê um tapa seco nas folhas de hortelã e coloque no copo.', 'Junte todos os outros ingredientes e misture de leve com o macerador, sem esmagar as folhas.', 'Encha com gelo picado e misture com a colher de bar.', 'Complete com mais gelo.', 'Decore com uma fatia de laranja e um ramo de hortelã.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'b52', nome: 'B-52', sec: 'Variados', p: 116, m: 'Camadas', copo: 'Copo de shot',
+  ing: [M(20, 'Kahlúa (licor de café)', 'licor-cafe', { s: 'licor-cafe' }), M(20, 'Baileys', 'baileys', { s: 'baileys' }), M(20, 'Grand Marnier ou Cointreau', 'licor-laranja', { s: 'licor-laranja' })],
+  passos: ['Coloque o Kahlúa no fundo do copo de shot.', 'Despeje o Baileys bem devagar sobre as costas da colher de bar.', 'Faça o mesmo com o Grand Marnier (ou Cointreau), formando a terceira camada.'],
+  dica: 'A ordem segue a densidade: o mais pesado embaixo.',
+  tec: ['camadas'], shot: 1 },
+
+{ id: 'sidecar', nome: 'Sidecar', sec: 'Variados', p: 117, m: 'Batido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(50, 'Brandy ou cognac', 'brandy', { s: 'brandy' }), M(20, 'Cointreau (licor de laranja)', 'licor-laranja', { s: 'licor-laranja' }), M(20, 'Suco de limão siciliano', null, { s: 'limao-siciliano' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata até ficar homogêneo.', 'Coe para a taça gelada.', 'Decore com casca de limão siciliano. Uma cereja é opcional.'],
+  dica: 'Perfume com duas cascas ao mesmo tempo, laranja e limão siciliano. Faz diferença.',
+  tec: ['batido', 'perfumar'] },
+
+{ id: 'pisco-sour', nome: 'Pisco Sour', sec: 'Variados', p: 118, m: 'Batido', copo: 'Copo baixo (ou taça coupê)',
+  ing: [M(50, 'Pisco', 'pisco', { s: 'pisco' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(20, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), CLARA(), D(3, 'Bitter aromático (gotas, para decorar)', null, { s: 'angostura' })],
+  passos: ['Coloque tudo na coqueteleira, menos o bitter, e faça um dry shake para formar espuma.', 'Coloque gelo e bata até ficar homogêneo.', 'Coe para o copo.', 'Pingue 3 gotas de bitter sobre a espuma e perfume com casca de limão siciliano.'],
+  tec: ['dryshake', 'batido', 'perfumar'] },
+
+{ id: 'amaretto-sour', nome: 'Amaretto Sour', sec: 'Variados', p: 119, m: 'Batido', copo: 'Copo baixo (ou taça coupê)',
+  ing: [M(40, 'Amaretto', 'amaretto', { s: 'amaretto' }), M(40, 'Whisky escocês', 'whisky', { s: 'escoces' }), M(20, 'Suco de limão siciliano', null, { s: 'limao-siciliano' }), M(10, 'Xarope de açúcar', null, { s: 'xarope' }), D(1, 'Bitter de laranja', null, { s: 'bitter-laranja' }), CLARA(), D(3, 'Angostura (gotas, para decorar)', null, { s: 'angostura' })],
+  passos: ['Coloque tudo na coqueteleira, menos a Angostura, e faça um dry shake para formar espuma.', 'Coloque gelo e bata até ficar homogêneo.', 'Coe para o copo.', 'Pingue 3 gotas de Angostura sobre a espuma e perfume com casca de limão siciliano.'],
+  tec: ['dryshake', 'batido', 'perfumar'] },
+
+{ id: 'jager-julep', nome: 'Jägermeister Julep', sec: 'Variados', p: 120, m: 'Montado', copo: 'Copo baixo ou alto',
+  ing: [Q(10, 'folha de hortelã', 'folhas de hortelã', '', { s: 'hortela' }), M(50, 'Jägermeister', 'jager', { s: 'jager' }), M(15, 'Xarope de limão siciliano (ou de açúcar)', null, { s: 'xarope-limao' }), M(20, 'Suco de limão', null, { s: 'limao-tahiti' })],
+  passos: ['Dê um tapa seco nas folhas de hortelã e coloque no copo.', 'Junte os outros ingredientes e misture de leve com o macerador, sem esmagar as folhas.', 'Encha com gelo picado e misture com a colher de bar.', 'Complete com mais gelo.', 'Decore com folhas de hortelã.'],
+  tec: ['montado', 'macerar'] },
+
+{ id: 'lillet-spritz', nome: 'Lillet Spritz', sec: 'Variados', p: 121, m: 'Montado', copo: 'Taça de vinho gelada',
+  ing: [M(60, 'Lillet Blanc', 'lillet', { s: 'lillet' }), M(30, 'Água com gás', null, { s: 'agua-gas' }), M(90, 'Prosecco', 'prosecco', { s: 'prosecco' })],
+  passos: ['Coloque pedras de gelo grandes na taça gelada.', 'Junte o Lillet, a água com gás e o prosecco.', 'Misture de leve com a colher de bar.', 'Decore com meia lua de laranja.'],
+  dica: 'Dá para inverter a ordem e começar pelo prosecco. A mesma proporção funciona com Aperol, vermouths e amaros.',
+  tec: ['montado'] },
+
+{ id: 'suffering-bastard', nome: 'Suffering Bastard', sec: 'Variados', p: 122, m: 'Batido', copo: 'Copo longo com gelo',
+  ing: [M(30, 'Gin', 'gin', { s: 'gin' }), M(30, 'Brandy', 'brandy', { s: 'brandy' }), M(20, 'Xarope de limão tahiti', null, { s: 'xarope-limao' }), D(2, 'Angostura', null, { s: 'angostura' }), M(80, 'Ginger beer bem gelada', null, { s: 'ginger-beer', note: 'no final' })],
+  passos: ['Coloque tudo na coqueteleira, menos a ginger beer.', 'Encha de gelo e bata até ficar homogêneo.', 'Coe para o copo longo com gelo.', 'Complete com a ginger beer e misture de leve.', 'Decore com folhas de hortelã e uma fatia de laranja.'],
+  tec: ['batido'] },
+
+// ---------- CACHAÇA ----------
+{ id: 'caipirinha', nome: 'Caipirinha', sec: 'Cachaça', p: 124, m: 'Montado', copo: 'Copo Ilha Bela ou copo baixo',
+  ing: [F(1, 'limão tahiti', 'limões tahiti', '', 30, { s: 'limao-inteiro' }), M(15, 'Xarope de açúcar', null, { s: 'xarope' }), M(60, 'Cachaça prata', 'cachaca', { s: 'cachaca' })],
+  passos: ['Corte o limão e coloque os pedaços no copo com a casca virada para baixo.', 'Amasse com o macerador sem bater na casca. O segredo é não amargar.', 'Junte o xarope e a cachaça.', 'Encha de gelo e misture com a colher de bar.', 'Opcional: cubra com um pouco de gelo quebrado, ajuda a gelar e fica bonito.'],
+  tec: ['macerar', 'montado'] },
+
+{ id: 'rabo-de-galo', nome: 'Rabo de Galo', sec: 'Cachaça', p: 125, m: 'Mexido', copo: 'Copo baixo (ou taça martini)',
+  ing: [M(50, 'Cachaça', 'cachaca', { s: 'cachaca' }), M(15, 'Cynar', 'cynar', { s: 'cynar' }), M(20, 'Vermouth doce', 'vermouth-doce', { s: 'vermouth-doce' })],
+  passos: ['Gele o mixing glass.', 'Coloque os três ingredientes.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para o copo baixo com gelo, ou para uma taça martini gelada se quiser algo mais encorpado.', 'Perfume com casca de laranja bahia.'],
+  dica: 'Também dá para montar direto no copo com gelo, sem mixing glass.',
+  tec: ['mexido', 'perfumar'] },
+
+{ id: 'capivara', nome: 'Capivara Cocktail', sec: 'Cachaça', p: 126, m: 'Montado', copo: 'Copo longo gelado',
+  ing: [D(2, 'Bitter de laranja', null, { s: 'bitter-laranja' }), M(50, 'Cachaça', 'cachaca', { s: 'cachaca' }), T(120, 'Guaraná bem gelado', null, { s: 'guarana' })],
+  passos: ['Encha o copo longo gelado com gelo.', 'Pingue o bitter de laranja sobre o gelo.', 'Coloque a cachaça.', 'Despeje o guaraná com cuidado para não perder o gás.', 'Misture de leve e perfume com casca de laranja.'],
+  dica: 'Criação dos bartenders Igor Renovatto e Gregg, do Garoa Bar, no Rio de Janeiro.',
+  tec: ['montado', 'perfumar'] },
+
+{ id: 'bombeirinho', nome: 'Bombeirinho', sec: 'Cachaça', p: 127, m: 'Batido', copo: 'Copo baixo ou americano com gelo',
+  ing: [M(60, 'Cachaça', 'cachaca', { s: 'cachaca' }), M(15, 'Granadine', null, { s: 'granadine' }), M(20, 'Suco de limão', null, { s: 'limao-tahiti' }), M(20, 'Suco de laranja', null, { s: 'laranja' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata com vontade.', 'Coe para o copo com gelo.', 'Decore com casca de laranja.'],
+  tec: ['batido'] },
+
+{ id: 'macunaima', nome: 'Macunaíma', sec: 'Cachaça', p: 128, m: 'Batido', copo: 'Copo baixo',
+  ing: [M(45, 'Cachaça prata', 'cachaca', { s: 'cachaca' }), M(25, 'Xarope de açúcar', null, { s: 'xarope' }), M(7, 'Fernet', 'fernet', { s: 'fernet' }), M(20, 'Suco de limão tahiti', null, { s: 'limao-tahiti' })],
+  passos: ['Coloque todos os ingredientes na coqueteleira.', 'Encha de gelo e bata com vontade.', 'Coe para o copo baixo (com gelo, se preferir).'],
+  dica: 'Criação do Bar Boca de Ouro, de São Paulo.',
+  tec: ['batido'] },
+
+{ id: 'batida-coco', nome: 'Batida de Coco', sec: 'Cachaça', p: 129, m: 'Liquidificado', copo: 'Copo longo ou hurricane',
+  ing: [M(30, 'Cachaça', 'cachaca', { s: 'cachaca' }), M(30, 'Rum envelhecido', 'rum', { s: 'rum-env' }), M(30, 'Leite condensado', null, { s: 'leite-cond' }), M(40, 'Leite de coco', null, { s: 'leite-coco' }), M(40, 'Água de coco', null, { s: 'agua-coco' }), B(3, 'Coco ralado tostado', null, { solid: 1 })],
+  passos: ['Coloque todos os ingredientes no liquidificador e bata.', 'Junte o gelo e bata de novo.', 'Desligue quando parar de ouvir o gelo quebrando.', 'Sirva no copo e decore com coco ralado tostado.'],
+  tec: ['liquidificado'] },
+
+{ id: 'batida-morango', nome: 'Batida de Morango', sec: 'Cachaça', p: 130, m: 'Liquidificado', copo: 'Copo longo ou hurricane',
+  ing: [F(8, 'morango maduro', 'morangos maduros', '', 70, { s: 'morango' }), M(60, 'Cachaça', 'cachaca', { s: 'cachaca' }), M(25, 'Leite condensado', null, { s: 'leite-cond' }), M(40, 'Leite de coco', null, { s: 'leite-coco' })],
+  passos: ['Coloque todos os ingredientes no liquidificador e bata.', 'Junte o gelo e bata de novo.', 'Desligue quando parar de ouvir o gelo quebrando.', 'Sirva no copo e decore com fatias de morango.'],
+  tec: ['liquidificado'] },
+
+{ id: 'batida-pacoca', nome: 'Batida de Paçoca', sec: 'Cachaça', p: 131, m: 'Liquidificado', copo: 'Copo longo ou hurricane',
+  ing: [F(3, 'paçoquinha', 'paçoquinhas', '', 0, {}), M(50, 'Cachaça envelhecida', 'cachaca', { s: 'cachaca' }), M(50, 'Leite de coco', null, { s: 'leite-coco' }), M(15, 'Leite condensado', null, { s: 'leite-cond' }), M(30, 'Suco de laranja', null, { s: 'laranja' })],
+  passos: ['Coloque todos os ingredientes no liquidificador e bata.', 'Junte o gelo e bata de novo.', 'Desligue quando parar de ouvir o gelo quebrando.', 'Sirva no copo e decore com paçoca esfarelada e uma folha de hortelã.'],
+  tec: ['liquidificado'] },
+
+{ id: 'cura-tudo', nome: 'Cura Tudo', sec: 'Cachaça', p: 132, m: 'Batido', copo: 'Copo baixo com gelo',
+  ing: [F(3, 'fatia de gengibre', 'fatias de gengibre', '', 0, {}), M(30, 'Suco de limão siciliano ou tahiti', null, { s: 'limao-siciliano' }), M(20, 'Mel', null, { s: 'mel' }), M(60, 'Cachaça', 'cachaca', { s: 'cachaca' })],
+  passos: ['Amasse bem o gengibre na coqueteleira.', 'Junte o limão e o mel e misture com a colher de bar até o mel dissolver.', 'Coloque a cachaça e o gelo e bata por 12 segundos.', 'Sirva no copo baixo com gelo.', 'Decore com uma fatia de limão.'],
+  tec: ['macerar', 'batido'] },
+
+{ id: 'madame-paulista', nome: 'Madame Paulista', sec: 'Cachaça', p: 133, m: 'Mexido', copo: 'Taça martini ou coupê gelada',
+  ing: [M(50, 'Cachaça envelhecida', 'cachaca', { s: 'cachaca' }), M(25, 'Amaro Rosatto', 'amaro', { s: 'rosatto' }), M(20, 'Licor de flor de sabugueiro', 'sabugueiro', { s: 'sabugueiro' }), B(1, 'Xarope de açúcar', null, { s: 'xarope' }), D(3, 'Bitter de cereja', null, { s: 'bitter-cereja' })],
+  passos: ['Gele o mixing glass e a taça.', 'Coloque todos os ingredientes.', 'Encha de gelo e mexa por 12 a 15 segundos.', 'Coe para a taça.', 'Decore com casca de laranja.'],
+  tec: ['gelar', 'mexido'] },
+
+{ id: 'ginga-na-pinga', nome: 'Ginga na Pinga', sec: 'Cachaça', p: 134, m: 'Batido', copo: 'Copo longo com gelo',
+  ing: [F(5, 'framboesa (ou 4 morangos)', 'framboesas (ou morangos)', '', 15, { s: 'framboesa' }), M(60, 'Cachaça envelhecida', 'cachaca', { s: 'cachaca' }), M(30, 'Polpa de maracujá', null, { s: 'maracuja' }), M(20, 'Xarope de açúcar', null, { s: 'xarope' }), M(60, 'Suco de laranja', null, { s: 'laranja' })],
+  passos: ['Amasse bem as framboesas (ou morangos) na coqueteleira.', 'Junte todos os outros ingredientes.', 'Coloque gelo e bata por 12 segundos.', 'Faça coagem dupla para o copo longo com gelo.', 'Decore com folhas de hortelã e um espeto de framboesas ou morango.'],
+  tec: ['macerar', 'batido', 'coagem'] },
+];
+
+// Guia de consulta, escrito a partir da parte inicial do livro
+const GUIA = [
+  { id: 'comeco', titulo: 'Antes de começar', icone: 'star', itens: [
+    { t: 'A ideia do livro', d: 'Coquetel bom não precisa ser complicado. Os clássicos que viraram famosos no mundo todo têm duas coisas em comum: são simples de fazer e usam ingredientes fáceis de achar em qualquer bar.' },
+    { t: 'Beba menos, beba melhor', d: 'Intercale sempre um copo de água entre um drink e outro.' },
+    { t: 'De onde vem a palavra', d: 'Ninguém sabe ao certo. A versão mais contada liga o termo cocktail ("rabo de galo") às rinhas de galo. O fato registrado é que, em 13 de maio de 1806, um jornal de Nova York publicou a primeira definição: uma bebida estimulante feita de destilado, açúcar, bitter e água. Por isso 13 de maio é o Dia Mundial do Coquetel.' },
+    { t: 'O primeiro livro', d: 'O primeiro livro ensinando a fazer coquetéis foi publicado em 1862 pelo bartender americano Jerry Thomas.' },
+  ]},
+
+  { id: 'ferramentas', titulo: 'Ferramentas do bar', icone: 'tool', itens: [
+    { id: 'coqueteleira', t: 'Coqueteleira', d: 'Existem dois modelos. A Cobbler tem 3 partes (copo, tampa com coador e tampinha) e é a mais comum em casa. A Boston tem 2 partes, uma maior (cerca de 28 oz) e uma menor (cerca de 20 oz), é mais rápida e é a recomendada pelo autor. Os tamanhos variam de marca para marca.' },
+    { id: 'mixing', t: 'Mixing glass (copo misturador)', d: 'Copo largo e alto onde se mexem os drinks com gelo para gelar e diluir sem fazer espuma. Para casa, um de inox é mais resistente e fácil de cuidar.' },
+    { id: 'jigger', t: 'Jigger (dosador)', d: 'É o que garante a medida certa. As medidas mais comuns nas receitas são 50/30, 60/30 e 20/40 ml. Os modelos com marcações internas ajudam a medir valores quebrados, como 15 ou 22,5 ml.' },
+    { id: 'strainer', t: 'Strainer (coador)', d: 'Segura o gelo na hora de servir. Usado sozinho é coagem simples. Junto com uma peneira fina é coagem dupla. Depois de usar, limpe com escovinha e deixe secar bem.' },
+    { id: 'bailarina', t: 'Bailarina (colher de bar)', d: 'Colher comprida para mexer drinks e medir pequenas doses. Prefira a de cabo em espiral, com uns 30 cm. Uma colher de bar tem por volta de 5 ml.' },
+    { id: 'macerador', t: 'Macerador', d: 'Serve para amassar frutas e ervas, como na caipirinha. Os de inox duram mais e são mais higiênicos que os de madeira.' },
+    { id: 'espremedor', t: 'Espremedor de cítricos', d: 'Para ter suco sempre fresco. Um de inox de tamanho médio é fácil de usar e de lavar.' },
+    { id: 'faca', t: 'Faca pequena', d: 'Para cortar frutas e tirar cascas. Escolha uma que fique confortável na sua mão.' },
+    { t: 'Dica de cuidado', d: 'Mantenha os equipamentos limpos e guardados. Você nunca sabe quando vai precisar.' },
+  ]},
+
+  { id: 'destilados', titulo: 'Destilados', icone: 'bottle', itens: [
+    { t: 'Gin', d: 'O nome vem do holandês genever. É feito de álcool neutro de grãos com zimbro como sabor principal, mais outros botânicos: casca de limão, coentro, cardamomo, angélica e por aí vai. Vale dar uma chance aos gins nacionais.' },
+    { t: 'Rum', d: 'Feito de cana-de-açúcar e muito ligado ao Caribe. Há estilos espanhol (o mais comum), inglês e francês. Categorias: prata/branco, ouro, envelhecido, especiado (spiced) e saborizado.' },
+    { t: 'Vodka', d: 'O nome quer dizer "aguinha" em russo e polonês. Pode ser feita de trigo, batata, milho, centeio, cevada e até uva. Tem de 37,5% a 50% de álcool e é a mais neutra de todas.' },
+    { t: 'Whisky', d: 'Nasceu na Irlanda, no século XV, e o nome vem do gaélico "água da vida". Simplificando, é uma cerveja destilada e envelhecida em barris de carvalho, feita de milho, centeio, cevada ou trigo. Os estilos mais comuns são irlandês, escocês, americano (bourbon e rye) e canadense, e o japonês entrou forte no mercado. Um bourbon e um escocês já cobrem muitas receitas.' },
+    { t: 'Tequila', d: 'Só pode ser feita de agave azul. Costuma ter 40% de álcool. Tipos: blanco (prata), reposado e añejo (envelhecido).' },
+    { t: 'Cachaça', d: 'Não entra na lista oficial dos grandes destilados do mundo, mas está em bares do mundo inteiro, porque a caipirinha está sempre entre os coquetéis mais pedidos. Tenha sempre uma boa no seu bar.' },
+  ]},
+
+  { id: 'licores', titulo: 'Licores e bitters', icone: 'drop', itens: [
+    { t: 'Licores para ter em casa', d: 'Laranja (Cointreau, Triple Sec), café, maraschino (cereja), amêndoas (amaretto) e flor de sabugueiro. Dão sabor, cor e aroma, e muitos também são bons puros, como digestivo.' },
+    { t: 'Bitters de garrafa grande', d: 'Campari, Cynar e Fernet são os amargos usados em maior quantidade nas receitas.' },
+    { t: 'Bitters de gotas', d: 'Os de dash (gotinhas) mais úteis são o aromático (Angostura é o mais famoso), o de laranja e o de cacau. Existem boas marcas brasileiras.' },
+  ]},
+
+  { id: 'citricos', titulo: 'Cítricos e frutas', icone: 'citrus', itens: [
+    { t: 'Os mais usados', d: 'Limão tahiti, limão siciliano, laranja (bahia de preferência, pera também vai bem), grapefruit (toranja, difícil de achar no Brasil) e abacaxi.' },
+    { t: 'Suco sempre fresco', d: 'O ideal é espremer na hora de cada drink. Se for preparar antes, guarde na geladeira por no máximo 5 horas e depois descarte.' },
+    { t: 'Abacaxi', d: 'Faça o suco da própria fruta e coe antes de usar. Em drinks como a Piña Colada dá para usar a fruta em pedaços.' },
+    { t: 'Frutas da estação', d: 'Têm mais sabor e custam menos.' },
+  ]},
+
+  { id: 'xaropes', titulo: 'Xaropes caseiros', icone: 'jar', itens: [
+    { id: 'xarope-simples', t: 'Xarope simples (1:1)', d: 'Partes iguais de açúcar cristal e água numa panela em fogo médio, mexendo até dissolver. Exemplo: 250 g de açúcar + 250 ml de água. É o "xarope de açúcar" das receitas.' },
+    { id: 'xarope-rico', t: 'Xarope rico (2:1)', d: 'Mais encorpado: 2 partes de açúcar para 1 de água. Exemplo: 400 g de açúcar + 200 ml de água, em fogo médio até dissolver.' },
+    { id: 'xarope-mel', t: 'Xarope de mel', d: '1 parte de mel + 1 parte de água em fogo médio. Mel puro empedra quando encosta no gelo, por isso é melhor diluir.' },
+    { id: 'xarope-demerara', t: 'Xarope demerara', d: 'Mesmo preparo do xarope simples (1:1), usando açúcar demerara. Fica com sabor de caramelo, ótimo com rum e whisky.' },
+    { t: 'Validade', d: 'Guarde na geladeira em pote fechado. Antes de usar, confira cor, cheiro e textura: mesmo dentro do prazo, um xarope mal guardado pode estragar.' },
+  ]},
+
+  { id: 'tecnicas', titulo: 'Técnicas', icone: 'shaker', itens: [
+    { id: 'batido', t: 'Batido', d: 'Ingredientes na coqueteleira com bastante gelo, tampa bem fechada e agitar com força por uns 12 a 15 segundos. Usado quando tem suco, xarope, creme ou ovo.' },
+    { id: 'mexido', t: 'Mexido (refrescado)', d: 'Ingredientes no mixing glass com gelo, mexendo com a bailarina por 12 a 15 segundos. Gela e dilui sem fazer bolhas. Usado em drinks só de destilados, vermouths e licores, como Negroni e Manhattan.' },
+    { id: 'montado', t: 'Montado (direto no copo)', d: 'O drink é feito no próprio copo em que vai ser servido, colocando os ingredientes e misturando com a colher de bar.' },
+    { id: 'liquidificado', t: 'Liquidificado', d: 'Bata os ingredientes primeiro, depois junte o gelo e bata de novo. Desligue quando parar de ouvir o barulho do gelo quebrando.' },
+    { id: 'macerar', t: 'Macerar', d: 'Amassar frutas ou ervas com o macerador. Com limão, deixe a casca para baixo e não bata nela, porque é ela que amarga. Com hortelã, só um tapa na folha e uma pressão leve bastam: folha esmagada fica amarga.' },
+    { id: 'dryshake', t: 'Dry shake', d: 'Bater os ingredientes sem gelo primeiro, para a clara de ovo (ou o creme) formar espuma. Depois coloca gelo e bate de novo para gelar. O livro chama de #PumaDryShake.' },
+    { id: 'coagem', t: 'Coagem dupla', d: 'Servir usando o strainer e, embaixo dele, uma peneira fina. Segura pedacinhos de gelo, fruta e folhas, e o drink fica liso.' },
+    { id: 'gelar', t: 'Gelar copo e mixing glass', d: 'Deixe no freezer antes ou encha de gelo, mexa um pouco e descarte o gelo antes de usar.' },
+    { id: 'perfumar', t: 'Perfumar com casca', d: 'Corte uma tira de casca (sem a parte branca), torça sobre o drink para soltar os óleos e passe na borda do copo. Depois pode deixar dentro como decoração.' },
+    { id: 'camadas', t: 'Camadas', d: 'Despejar o líquido bem devagar sobre as costas da colher de bar, encostada na parede do copo. Os ingredientes mais densos (mais doces) ficam embaixo.' },
+    { id: 'borda', t: 'Borda de sal', d: 'Passe meio limão na borda do copo e encoste a borda num pires com sal.' },
+    { id: 'throwing', t: 'Throwing', d: 'Passar o drink de uma parte da coqueteleira para a outra, de cima para baixo, segurando o gelo com o strainer. Mistura e areja sem bater. Usado no Bloody Mary.' },
+  ]},
+
+  { id: 'medidas', titulo: 'Medidas e volumes', icone: 'ruler', itens: [
+    { t: 'Dash (lance)', d: 'Uma sacudida rápida do frasco de bitter. Mais ou menos 1 ml.' },
+    { t: 'Colher de bar', d: 'Cerca de 5 ml.' },
+    { t: 'Gomo ou drop de limão', d: 'Um pedaço de limão (1/8 da fruta) espremido e jogado dentro do copo.' },
+    { t: 'Completar', d: 'Quando a receita diz "complete com" (água com gás, refrigerante), o volume depende do copo. Neste site usei uma estimativa para calcular o total, marcada com ≈.' },
+    { t: 'Volume do drink', d: 'O total mostrado em cada receita é a soma dos ingredientes. Ao bater ou mexer com gelo, o drink ganha uns 20 a 25% de água, então o que chega ao copo é um pouco mais.' },
+    { t: 'Versão 500 ml', d: 'Todos os ingredientes são multiplicados pela mesma proporção e arredondados para medidas fáceis de fazer com o dosador (de 5 em 5 ml). Gaseificados entram só na hora de servir.' },
+  ]},
+];
+
+// ===================== utilidades =====================
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fmt = n => {
+  const r = Math.round(n * 10) / 10;
+  return String(r).replace('.', ',');
+};
+const fmtFrac = n => {
+  const whole = Math.floor(n + 1e-9), frac = n - whole;
+  if (Math.abs(frac - 0.5) < 0.01) return whole === 0 ? '½' : whole + ' e ½';
+  return String(Math.round(n));
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+
+const BEB = Object.fromEntries(BEBIDAS.map(b => [b.k, b]));
+const TEC = {};
+GUIA.forEach(s => s.itens.forEach(i => { if (i.id) TEC[i.id] = i; }));
+const SECOES = ['Gin', 'Rum', 'Whisky', 'Vodka', 'Tequila', 'Variados', 'Cachaça'];
+const METODOS = ['Batido', 'Mexido', 'Montado', 'Liquidificado', 'Camadas', 'Throwing'];
+
+const bottlesOf = d => {
+  const s = new Set();
+  d.ing.forEach(i => { if (i.b) [].concat(i.b).forEach(b => s.add(b)); });
+  return s;
+};
+DRINKS.forEach(d => { d._b = bottlesOf(d); d._q = norm(d.nome + ' ' + d.ing.map(i => i.n + ' ' + (i.u || '')).join(' ')); });
+
+// ===================== volume e escala =====================
+const avg = c => Array.isArray(c) ? (c[0] + c[1]) / 2 : c;
+function volume(d) {
+  let t = 0, aprox = false;
+  d.ing.forEach(i => {
+    if (i.t === 'ml') t += i.ml;
+    else if (i.t === 'bar' && !i.solid) t += i.c * 5;
+    else if (i.t === 'top') { t += i.est; aprox = true; }
+    else if (i.t === 'un' && i.est) { t += i.est; aprox = true; }
+  });
+  return { ml: Math.round(t), aprox };
+}
+const r5 = v => v < 7.5 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5;
+const rHalf = v => Math.max(0.5, Math.round(v * 2) / 2);
+
+function qtd(i, f, big) {
+  // devolve { q: quantidade, n: nome }
+  const plural = (c) => (c === 1 ? i.u : i.up);
+  switch (i.t) {
+    case 'ml': {
+      const v = big ? r5(i.ml * f) : i.ml;
+      return { q: fmt(v) + ' ml', n: i.n };
+    }
+    case 'dash': {
+      const v = big ? Math.max(1, Math.round(i.c * f)) : i.c;
+      return { q: v + (v === 1 ? ' dash' : ' dashes'), n: i.n };
+    }
+    case 'bar': {
+      const v = big ? i.c * f : i.c;
+      if (big && v >= 3 && !i.solid) return { q: r5(v * 5) + ' ml', n: i.n };
+      const vv = big ? rHalf(v) : v;
+      return { q: fmtFrac(vv) + (vv > 1 ? ' colheres de bar' : ' colher de bar'), n: i.n, small: 1 };
+    }
+    case 'un': {
+      const eggish = i.egg;
+      const sc = x => big ? (eggish ? Math.max(1, Math.round(x * f)) : (x * f >= 3 ? Math.round(x * f) : rHalf(x * f))) : x;
+      if (Array.isArray(i.c)) {
+        const a = sc(i.c[0]), b = sc(i.c[1]);
+        return { q: a === b ? fmtFrac(a) : fmtFrac(a) + ' a ' + fmtFrac(b), n: i.up };
+      }
+      const v = sc(i.c);
+      return { q: fmtFrac(v), n: v <= 1 ? i.u : i.up };
+    }
+    case 'top':
+      return { q: 'completar', n: i.n, note: '≈ ' + (big ? Math.round(i.est * f / 10) * 10 : i.est) + ' ml' };
+    case 'txt':
+      return { q: '', n: i.n, note: i.q };
+  }
+}
+
+const NOTA500 = {
+  Batido: 'Com gelo, a coqueteleira não comporta tudo de uma vez: bata em 2 ou 3 levas e junte numa jarra.',
+  Mexido: 'Mexa numa jarra grande com bastante gelo por uns 30 segundos e coe para uma garrafa ou jarra gelada.',
+  Montado: 'Monte numa jarra com bastante gelo e sirva nos copos. Gaseificados (água com gás, refrigerante, espumante) entram só na hora de servir.',
+  Liquidificado: 'Se o copo do liquidificador ficar cheio, bata em 2 levas. O gelo deve ter mais ou menos o mesmo volume do líquido.',
+  Camadas: 'Para servir várias doses, monte cada copinho separadamente.',
+  Throwing: 'Misture numa jarra e faça o throwing em levas menores, ou só mexa bem com gelo.',
+};
+
+// ===================== cores e ícones =====================
+function corDoDrink(d) {
+  const nomes = d.ing.filter(i => !i.deco).map(i => norm(i.n + ' ' + (i.u || '')));
+  const has = re => nomes.some(n => re.test(n));
+  if (has(/curacao/)) return '#3aa7e0';
+  if (has(/creme de leite|baileys|leite de coco|leite condensado|creme de coco|ovo inteiro/)) return '#efe3c7';
+  if (has(/cafe|kahlua|coca-cola/)) return '#4a2c1a';
+  if (has(/campari|granadine|cranberry|morango|framboesa|tomate|melancia|vinho tinto|cherry|amora|uvas? escura/)) return '#c2283a';
+  if (has(/aperol|suco de laranja|manga|maracuja|guarana|pessego|abacaxi|tangerina|grapefruit/)) return '#f08a24';
+  if (has(/vermouth doce|vermouth tinto|averna|cynar|rum envelhecido|rum black|bourbon|whisky|rye|cognac|brandy|jager|amaro|fernet|jack|demerara|mel$/)) return '#b8722a';
+  if (has(/hortela|pepino|maca verde/)) return '#9fc96b';
+  return '#e9e4b8';
+}
+
+const GLASS = {
+  martini: '<path d="M6 7h28L20 22z" class="lq"/><path d="M4 6h32L20 23v12M13 36h14" class="ln"/>',
+  coupe: '<path d="M7 9h26c0 7-6 11-13 11S7 16 7 9z" class="lq"/><path d="M5 7h30c0 9-7 14-15 14S5 16 5 7zM20 21v14M13 36h14" class="ln"/>',
+  rocks: '<path d="M10 20h20l-1 14H11z" class="lq"/><path d="M8 12h24l-2 24H10z" class="ln"/>',
+  longo: '<path d="M12 12h16l-1 24H13z" class="lq"/><path d="M11 3h18l-2 34H13z" class="ln"/>',
+  shot: '<path d="M14 23h12l-1 11H15z" class="lq"/><path d="M12 18h16l-2 18H14z" class="ln"/>',
+  vinho: '<path d="M10 12h20c0 6-4 10-10 10s-10-4-10-10z" class="lq"/><path d="M11 3h18c2 5 2 9 1 12-1 5-5 8-10 8s-9-3-10-8c-1-3-1-7 1-12zM20 23v12M13 36h14" class="ln"/>',
+  hurricane: '<path d="M14 12h12c1 5-1 7-1 10 0 4 3 6 2 9-1 2-4 3-7 3s-6-1-7-3c-1-3 2-5 2-9 0-3-2-5-1-10z" class="lq"/><path d="M13 3h14c1 6-2 9-2 12 0 4 4 7 3 11-1 3-4 5-8 5s-7-2-8-5c-1-4 3-7 3-11 0-3-3-6-2-12zM20 31v4M14 37h12" class="ln"/>',
+  caneca: '<path d="M9 16h18v18H9z" class="lq"/><path d="M8 9h20v27H8zM28 14h4v14h-4" class="ln"/>',
+  xicara: '<path d="M8 18h20c0 8-4 12-10 12S8 26 8 18z" class="lq"/><path d="M7 14h22c0 12-5 17-11 17S7 26 7 14zM29 17c4 0 4 7 0 7M6 35h24" class="ln"/>',
+  margarita: '<path d="M7 9h26c0 4-4 7-9 8-2 0-3 1-4 1s-2-1-4-1c-5-1-9-4-9-8z" class="lq"/><path d="M5 7h30c0 5-5 9-11 10-2 1-3 2-3 4v14M13 36h14M5 7c0 5 5 9 11 10 2 1 3 2 3 4" class="ln"/>',
+};
+function tipoCopo(c) {
+  const s = norm(c);
+  if (s.includes('shot')) return 'shot';
+  if (s.includes('caneca')) return 'caneca';
+  if (s.includes('xicara')) return 'xicara';
+  if (s.includes('hurricane')) return 'hurricane';
+  if (s.includes('vinho')) return 'vinho';
+  if (s.includes('margarita')) return 'margarita';
+  if (s.includes('longo') || s.includes('alto')) return 'longo';
+  if (s.includes('coupe') && !s.includes('martini')) return 'coupe';
+  if (s.includes('taca')) return s.indexOf('coupe') > -1 && s.indexOf('coupe') < s.indexOf('martini') ? 'coupe' : 'martini';
+  return 'rocks';
+}
+const glassSvg = (d, size = 40) => `<svg class="glass" viewBox="0 0 40 40" width="${size}" height="${size}" style="--lq:${corDoDrink(d)}" aria-hidden="true">${GLASS[tipoCopo(d.copo)]}</svg>`;
+
+const ICONS = {
+  star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  tool: '<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 0-3 2-3 5s1 4 3 4v9M16 3c2 0 3 2 3 5s-1 4-3 4"/>',
+  bottle: '<path d="M10 3h4v4l2 3v11H8V10l2-3zM8 14h8"/>',
+  drop: '<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>',
+  citrus: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7"/>',
+  jar: '<path d="M8 3h8v3H8zM7 6h10l1 3v11a1 1 0 01-1 1H7a1 1 0 01-1-1V9z"/><path d="M6 12h12"/>',
+  shaker: '<path d="M9 3h6l1 4H8zM7 7h10l-1 14H8z"/>',
+  ruler: '<path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+
+// ===================== estado =====================
+const state = {
+  beb: store.get('mb.beb', null),
+  metodo: null,
+  q: '',
+  fav: new Set(store.get('mb.fav', [])),
+  big: false,
+};
+const saveFav = () => store.set('mb.fav', [...state.fav]);
+
+// ===================== tela: lista =====================
+function renderChips() {
+  const count = k => DRINKS.filter(d => d._b.has(k)).length;
+  const main = BEBIDAS.filter(b => b.g === 'Destilados');
+  const outras = BEBIDAS.filter(b => b.g !== 'Destilados');
+  const chip = b => `<button class="chip ${state.beb === b.k ? 'on' : ''}" data-beb="${b.k}" aria-pressed="${state.beb === b.k}">${esc(b.n)}<span>${count(b.k)}</span></button>`;
+  const grupos = [...new Set(outras.map(b => b.g))];
+  const selOutra = state.beb && BEB[state.beb] && BEB[state.beb].g !== 'Destilados';
+  $('#chips').innerHTML = `
+    <div class="chiprow">${chip({ k: null, n: 'Todas' }).replace('<span>' + count(null) + '</span>', '<span>' + DRINKS.length + '</span>')}${main.map(chip).join('')}</div>
+    <details class="mais" ${selOutra ? 'open' : ''}>
+      <summary>Licores, vermouths e outras garrafas</summary>
+      ${grupos.map(g => `<div class="grupo"><div class="glabel">${esc(g)}</div><div class="chipwrap">${outras.filter(b => b.g === g).map(chip).join('')}</div></div>`).join('')}
+    </details>`;
+}
+
+function filtrar() {
+  const q = norm(state.q.trim());
+  return DRINKS.filter(d =>
+    (!state.beb || d._b.has(state.beb)) &&
+    (!state.metodo || d.m === state.metodo) &&
+    (!q || d._q.includes(q)));
+}
+
+function card(d) {
+  const v = volume(d);
+  const principais = d.ing.filter(i => i.b || i.t === 'ml').slice(0, 4).map(i => i.n.replace(/ \(.*\)/, '')).join(' · ');
+  return `<a class="card" href="#d-${d.id}">
+    ${glassSvg(d)}
+    <div class="cinfo">
+      <div class="cnome">${esc(d.nome)}${state.fav.has(d.id) ? ' <span class="favdot" aria-label="favorito">♥</span>' : ''}</div>
+      <div class="cing">${esc(principais)}</div>
+      <div class="cmeta"><span class="tag t-${norm(d.m)}">${d.m}</span><span>${v.aprox ? '≈ ' : ''}${v.ml} ml</span></div>
+    </div>
+  </a>`;
+}
+
+function renderLista() {
+  const lista = filtrar();
+  const metodosPresentes = METODOS.filter(m => DRINKS.some(d => (!state.beb || d._b.has(state.beb)) && d.m === m));
+  $('#metodos').innerHTML = ['Todos', ...metodosPresentes].map(m => {
+    const on = (m === 'Todos' && !state.metodo) || m === state.metodo;
+    return `<button class="seg ${on ? 'on' : ''}" data-met="${m}" aria-pressed="${on}">${m}</button>`;
+  }).join('');
+  const titulo = state.beb ? `Drinks com ${BEB[state.beb].n}` : 'Todos os drinks';
+  $('#rhead').innerHTML = `<h2>${esc(titulo)}</h2><span>${lista.length} ${lista.length === 1 ? 'receita' : 'receitas'}</span>`;
+  let html = '';
+  if (!lista.length) {
+    html = `<p class="vazio">Nenhum drink encontrado. Tente outra bebida ou limpe a busca.</p>`;
+  } else if (!state.beb && !state.q && !state.metodo) {
+    SECOES.forEach(s => {
+      const ds = lista.filter(d => d.sec === s);
+      html += `<h3 class="sec">${s === 'Variados' ? 'Variados' : 'Com ' + s}<span>${ds.length}</span></h3><div class="grid">${ds.map(card).join('')}</div>`;
+    });
+  } else {
+    html = `<div class="grid">${lista.sort((a, b) => a.nome.localeCompare(b.nome, 'pt')).map(card).join('')}</div>`;
+  }
+  $('#lista').innerHTML = html;
+}
+
+// ===================== tela: drink =====================
+function renderDrink(d) {
+  const v = volume(d);
+  const f = 500 / v.ml;
+  const big = state.big;
+  const rows = d.ing.map(i => {
+    const r = qtd(i, f, big);
+    const extra = [i.opt ? '<em class="opt">opcional</em>' : '', i.deco ? '<em class="opt">decoração</em>' : '', r.note ? `<small>${esc(r.note)}</small>` : '', i.note ? `<small>${esc(i.note)}</small>` : ''].join('');
+    return `<li><b class="${r.small ? 'sm' : ''}">${esc(r.q)}</b><span>${esc(r.n)}${extra}</span></li>`;
+  }).join('');
+
+  const total500 = d.ing.reduce((s, i) => {
+    if (i.t === 'ml') return s + r5(i.ml * f);
+    if (i.t === 'bar' && !i.solid) return s + (i.c * f >= 3 ? r5(i.c * f * 5) : rHalf(i.c * f) * 5);
+    if (i.t === 'top') return s + Math.round(i.est * f / 10) * 10;
+    if (i.t === 'un' && i.est) return s + i.est * f;
+    return s;
+  }, 0);
+
+  const subs = [];
+  const vistos = new Set();
+  d.ing.forEach(i => {
+    const k = i.s;
+    if (k && SUBS[k] && !vistos.has(k)) { vistos.add(k); subs.push({ n: i.n || i.up, ops: SUBS[k] }); }
+  });
+
+  const tecs = (d.tec || []).filter(t => TEC[t]);
+  const passos = d.passos.map((p, n) => `<li><button class="passo" data-passo="${n}" aria-pressed="false"><span class="num">${n + 1}</span><span class="txt">${esc(p)}</span></button></li>`).join('');
+
+  $('#drink').innerHTML = `
+  <div class="dtop">
+    <button class="voltar" data-act="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="fav ${state.fav.has(d.id) ? 'on' : ''}" data-act="fav" aria-pressed="${state.fav.has(d.id)}" aria-label="Favoritar">${state.fav.has(d.id) ? '♥' : '♡'}</button>
+  </div>
+  <header class="dhead">
+    ${glassSvg(d, 64)}
+    <div>
+      <p class="kicker">${esc(d.sec === 'Variados' ? 'Variados' : d.sec)} · página ${d.p} do livro</p>
+      <h1>${esc(d.nome)}</h1>
+      <p class="dmeta"><span class="tag t-${norm(d.m)}">${d.m}</span> ${esc(d.copo)}</p>
+    </div>
+  </header>
+
+  <section class="box">
+    <div class="vol">
+      <button class="seg ${!big ? 'on' : ''}" data-act="padrao" aria-pressed="${!big}">Padrão<b>${v.aprox ? '≈ ' : ''}${v.ml} ml</b></button>
+      <button class="seg ${big ? 'on' : ''}" data-act="big" aria-pressed="${big}">Versão<b>500 ml</b></button>
+    </div>
+    ${big ? `<p class="nota">Receita multiplicada por ${fmt(f)} (rende o equivalente a ${fmt(f)} drinks). Total ≈ ${Math.round(total500)} ml, arredondado para medidas de dosador. ${esc(NOTA500[d.m] || '')}</p>`
+          : `<p class="nota">Soma dos ingredientes${v.aprox ? ', com estimativa do suco das frutas e do que é "completar"' : ''}. Com o gelo, o drink ganha uns 20 a 25% de água.</p>`}
+    <h2>Ingredientes</h2>
+    <ul class="ings">${rows}</ul>
+    ${d.sub ? `<p class="sub">${esc(d.sub)}${big ? ' Para 500 ml, faça a limonada multiplicando também.' : ''}</p>` : ''}
+  </section>
+
+  <section class="box">
+    <div class="h2row"><h2>Passo a passo</h2><button class="link" data-act="reset">Recomeçar</button></div>
+    <p class="nota">Toque em cada passo quando terminar.</p>
+    <ol class="passos">${passos}</ol>
+    ${d.dica ? `<p class="dica"><b>Dica</b> ${esc(d.dica)}</p>` : ''}
+  </section>
+
+  ${tecs.length ? `<section class="box"><h2>Técnicas usadas</h2><p class="nota">Toque para ver como faz.</p><div class="chipwrap">${tecs.map(t => `<button class="chip tec" data-tec="${t}">${esc(TEC[t].t)}</button>`).join('')}</div></section>` : ''}
+
+  ${subs.length ? `<section class="box"><h2>Trocas possíveis</h2><p class="nota">Não tem algum ingrediente? Veja o que dá para usar no lugar.</p>
+    ${subs.map(s => `<details class="troca"><summary>${esc(s.n)}</summary><ul>${s.ops.map(o => `<li>${esc(o)}</li>`).join('')}</ul></details>`).join('')}
+  </section>` : ''}
+  `;
+}
+
+// ===================== tela: guia =====================
+function renderGuia() {
+  $('#guia').innerHTML = `<div class="ghead"><h1>Guia rápido</h1><p>A parte inicial do livro, resumida para consulta. Abra só o que precisar.</p></div>` +
+    GUIA.map(s => `<details class="gsec" id="g-${s.id}">
+      <summary>${icon(s.icone)}<span>${esc(s.titulo)}</span><small>${s.itens.length}</small></summary>
+      <div class="gitens">${s.itens.map(i => `<details class="gitem" ${i.id ? `id="t-${i.id}"` : ''}><summary>${esc(i.t)}</summary><p>${esc(i.d)}</p></details>`).join('')}</div>
+    </details>`).join('');
+}
+
+// ===================== tela: favoritos =====================
+function renderFavs() {
+  const ds = DRINKS.filter(d => state.fav.has(d.id));
+  $('#favs').innerHTML = `<div class="ghead"><h1>Favoritos</h1><p>${ds.length ? 'Os drinks que você marcou com ♥.' : 'Abra um drink e toque no ♡ para guardar aqui. Fica salvo neste aparelho.'}</p></div>` +
+    (ds.length ? `<div class="grid">${ds.map(card).join('')}</div>` : '');
+}
+
+// ===================== folha de técnica =====================
+function abrirTec(id) {
+  const t = TEC[id];
+  $('#sheet .stitle').textContent = t.t;
+  $('#sheet .stext').textContent = t.d;
+  $('#sheet').hidden = false;
+  requestAnimationFrame(() => $('#sheet').classList.add('open'));
+}
+function fecharTec() {
+  $('#sheet').classList.remove('open');
+  setTimeout(() => { $('#sheet').hidden = true; }, 200);
+}
+
+// ===================== rotas =====================
+let ultimaTela = 'drinks';
+function rota() {
+  const h = location.hash.slice(1);
+  if (!$('#sheet').hidden) { $('#sheet').classList.remove('open'); $('#sheet').hidden = true; }
+  const views = { drinks: $('#v-drinks'), guia: $('#v-guia'), favs: $('#v-favs') };
+  if (h.startsWith('d-')) {
+    const d = DRINKS.find(x => x.id === h.slice(2));
+    if (!d) { location.hash = ''; return; }
+    state.big = false;
+    renderDrink(d);
+    $('#drink').hidden = false;
+    $('#drink').scrollTop = 0;
+    document.body.classList.add('detalhe');
+    document.title = d.nome + ' · Meu Bar';
+    return;
+  }
+  $('#drink').hidden = true;
+  document.body.classList.remove('detalhe');
+  document.title = 'Meu Bar · drinks de casa';
+  const tela = h === 'guia' ? 'guia' : h === 'favoritos' ? 'favs' : 'drinks';
+  Object.entries(views).forEach(([k, el]) => { el.hidden = k !== tela; });
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tela));
+  if (tela === 'favs') renderFavs();
+  if (tela === 'drinks' && ultimaTela !== 'drinks') renderLista();
+  if (tela !== ultimaTela) window.scrollTo(0, 0);
+  ultimaTela = tela;
+}
+
+// ===================== eventos =====================
+document.addEventListener('click', e => {
+  const el = e.target.closest('button, a');
+  if (!el) {
+    if (e.target.id === 'sheet') fecharTec();
+    return;
+  }
+  if (el.dataset.beb !== undefined) {
+    state.beb = el.dataset.beb === 'null' || el.dataset.beb === '' ? null : el.dataset.beb;
+    if (state.beb === 'null') state.beb = null;
+    state.metodo = null;
+    store.set('mb.beb', state.beb);
+    renderChips(); renderLista();
+    $('#rhead').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (el.dataset.met) { state.metodo = el.dataset.met === 'Todos' ? null : el.dataset.met; renderLista(); return; }
+  if (el.dataset.tec) { abrirTec(el.dataset.tec); return; }
+  if (el.dataset.passo !== undefined) {
+    const on = el.getAttribute('aria-pressed') !== 'true';
+    el.setAttribute('aria-pressed', on); el.classList.toggle('feito', on);
+    return;
+  }
+  const act = el.dataset.act;
+  if (!act) return;
+  const id = location.hash.slice(3);
+  const d = DRINKS.find(x => x.id === id);
+  if (act === 'voltar') { history.length > 1 && sessionStorage.getItem('mb.nav') ? history.back() : (location.hash = ''); }
+  if (act === 'fechar') fecharTec();
+  if (!d) return;
+  if (act === 'fav') {
+    state.fav.has(d.id) ? state.fav.delete(d.id) : state.fav.add(d.id);
+    saveFav(); renderDrink(d); renderLista();
+  }
+  if (act === 'padrao' || act === 'big') { state.big = act === 'big'; renderDrink(d); }
+  if (act === 'reset') document.querySelectorAll('.passo').forEach(p => { p.classList.remove('feito'); p.setAttribute('aria-pressed', 'false'); });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sheet').hidden) fecharTec(); else if (!$('#drink').hidden) location.hash = ''; } });
+window.addEventListener('hashchange', () => { try { sessionStorage.setItem('mb.nav', '1'); } catch (e) {} rota(); });
+
+$('#busca').addEventListener('input', e => { state.q = e.target.value; renderLista(); });
+
+if (state.beb && !BEB[state.beb]) state.beb = null;
+renderChips(); renderLista(); renderGuia(); rota();
+
+</script>
+</body>
+</html>
